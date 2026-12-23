@@ -23,7 +23,7 @@
  <div class="stats"><div class="stat">📘 高中数学</div><div class="stat">👩‍🏫 一对一引导式教学</div><div class="stat">📱 手机 / 电脑适配</div></div>
 </header>
 <nav class="nav" aria-label="主导航">
- <button class="active" data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
+ <button class="active" data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="knowledge" type="button">知识库</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
 </nav>
 <section id="classView" class="layout">
  <aside class="panel"><h3>课程目录</h3><div class="coursewrap" id="courseList"></div><div class="notice">学习建议：每天专注一个小知识点。先理解，再练习，不靠刷题硬撑。</div></aside>
@@ -58,9 +58,10 @@
  </div>
  <div class="notice">图片只会在本次识别请求中发送到你配置的 Groq 服务，不会保存到 MathMate 服务器。识别结果请先核对，尤其是负号、指数、根号和几何符号。</div>
 </section>
+<section id="knowledgeView" class="maincard hidden"><h2>高中数学知识库</h2><p class="small">按章节浏览知识点、前置知识与常见薄弱点。AI 老师讲解时会按相关性匹配这里的知识点。题目均为自编已核验练习，非高考真题。</p><div class="sectiontitle">为你推荐（根据学习记录）</div><div id="recommendList"><p class="small">正在加载推荐…</p></div><div id="practicePanel" class="hidden" style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px"></div><div class="sectiontitle">章节与知识点（每个知识点都可学习练习）</div><div id="knowledgeList"><p class="small">正在加载知识库…</p></div></section>
 <section id="mistakesView" class="maincard hidden"><div class="row"><h2>错题本</h2><label class="small"><input type="checkbox" id="onlyOpen" checked> 只看未解决</label></div><p class="small">答错的题会自动记录。点“重做”回到课堂再试一次，做对后会自动标记为已解决。</p><div id="mistakeBook"></div></section>
-<section id="progressView" class="maincard hidden"><h2>我的学习档案</h2><p class="small">学习记录保存在当前设备浏览器中；清除浏览器数据或更换设备后不会自动同步。</p><div class="metricgrid" style="margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="metric"><span class="small">已完成练习</span><b id="doneCount">0</b></div><div class="metric"><span class="small">正确次数</span><b id="correctCount">0</b></div><div class="metric"><span class="small">已掌握知识点</span><b id="masteredCount">0</b></div><div class="metric"><span class="small">待解决错题</span><b id="openCount">0</b></div></div><div class="sectiontitle">学习进度</div><div class="meter"><span id="progressBar"></span></div><p class="small" id="progressText"></p><button class="btn ghost" id="resetProgress" type="button" style="margin-top:14px">清空本机学习记录</button><div class="notice">学习记录只保存在本浏览器。向 AI 老师提问时，当前题目和你的提问内容会发送给你自己部署的后端；不会发送姓名等个人信息。</div></section>
-<div class="foot">MathMate AI · 版本 0.4 · 课程扩充 + AI 引导 + 拍照识题</div>
+<section id="progressView" class="maincard hidden"><h2>我的学习档案</h2><p class="small">学习记录只保存在这台设备的浏览器里（localStorage），服务器不保存。换设备或备份时，请导出 JSON 文件再在另一台设备导入。</p><div class="metricgrid" style="margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="metric"><span class="small">已完成练习</span><b id="doneCount">0</b></div><div class="metric"><span class="small">正确次数</span><b id="correctCount">0</b></div><div class="metric"><span class="small">已掌握知识点</span><b id="masteredCount">0</b></div><div class="metric"><span class="small">待解决错题</span><b id="openCount">0</b></div></div><div class="sectiontitle">学习进度</div><div class="meter"><span id="progressBar"></span></div><p class="small" id="progressText"></p><div class="sectiontitle">薄弱知识点（根据本地记录）</div><div id="weakList"><p class="small">暂无足够记录。</p></div><div class="sectiontitle">备份与换设备（导出 / 导入 JSON）</div><p class="small">导出会下载一个 JSON 文件，包含学习记录与进度；导入时按记录编号去重合并，不会覆盖本机已有记录。清除浏览器数据前请先导出。</p><div class="inputrow"><button class="btn secondary" id="exportBtn" type="button">导出学习记录 JSON</button><label class="btn ghost" for="importFile" style="display:inline-block">导入学习记录 JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div><p class="small" id="importStatus" aria-live="polite"></p><button class="btn ghost" id="resetProgress" type="button" style="margin-top:14px">清空本机学习记录</button><div class="notice">学习记录只保存在本浏览器，后端不保存。向 AI 老师提问时，当前题目和提问内容会发送到后端；不会发送姓名等个人信息。</div></section>
+<div class="foot">MathMate AI · 版本 0.5（知识库阶段）· 知识库 + 本地学习记录 + AI 引导 + 拍照识题</div>
 </div>
 <script>
 const lessons={
@@ -107,7 +108,7 @@ Object.keys(lessons).forEach(k=>{const l=lessons[k],e=extra[k];l.problems=[{q:l.
 
 const API=(window.MATHMATE_API_BASE||"").replace(/\/$/,"");
 const STORAGE_KEY="mathmate_ai_progress_v02"; // 沿用 V0.2 的存储键，保留旧学习记录
-const names=Object.keys(lessons),tabs=["class","courses","photo","mistakes","progress"];
+const names=Object.keys(lessons),tabs=["class","courses","photo","knowledge","mistakes","progress"];
 let current=names[0],pi=0,tries=0,hintLv=0,lastAns="",chat=[],busy=false,aiOn=false,state=loadState();
 
 function freshState(){return{done:0,correct:0,mastered:[],mistakes:[],solved:{}}}
@@ -142,17 +143,25 @@ function choose(name,i){if(name!==current){chat=[];renderChat();$("askText").val
 function showTab(tab){
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   tabs.forEach(t=>$(t+"View").classList.toggle("hidden",t!==tab)); // V0.2 此处比较写错，切换标签会让所有页面消失
-  if(tab==="progress")updateProgress();if(tab==="courses")renderCourses();if(tab==="mistakes")renderMistakes();
+  if(tab==="progress")updateProgress();if(tab==="courses")renderCourses();if(tab==="mistakes")renderMistakes();if(tab==="knowledge"){loadKnowledge();loadRecommend()}
 }
 function renderCourses(){
   $("courseGrid").innerHTML=names.map(n=>{const s=lessonStat(n);return`<div class="coursebox" data-name="${n}" tabindex="0" role="button"><strong>${n}${s.m?" ✓":""}</strong><span class="small">${lessons[n].sub}</span><div class="meter"><span style="width:${s.m?100:s.c/s.t*100}%"></span></div><span class="small">${s.m?"已掌握":`练习 ${s.c}/${s.t}`}</span></div>`}).join("");
   document.querySelectorAll(".coursebox").forEach(b=>{b.onclick=()=>choose(b.dataset.name);b.onkeydown=e=>{if(e.key==="Enter")choose(b.dataset.name)}});
 }
+function derivedStats(){
+  // 统计以学习记录重算为准；旧版计数器只作下限保留历史，避免重复导入重复计算
+  const recs=(typeof localRecords!=="undefined"&&Array.isArray(localRecords))?localRecords:[];
+  return{done:Math.max(state.done||0,recs.length),
+    correct:Math.max(state.correct||0,recs.filter(r=>r.correct).length)};
+}
 function updateProgress(){
-  $("doneCount").textContent=state.done;$("correctCount").textContent=state.correct;$("masteredCount").textContent=state.mastered.length;
+  const st=derivedStats();
+  $("doneCount").textContent=st.done;$("correctCount").textContent=st.correct;$("masteredCount").textContent=state.mastered.length;
   $("openCount").textContent=state.mistakes.filter(m=>!m.resolved).length;
   $("progressBar").style.width=Math.min(100,state.mastered.length/names.length*100)+"%";
-  $("progressText").textContent=`已完成 ${state.done} 次练习，答对 ${state.correct} 次，掌握 ${state.mastered.length}/${names.length} 个知识点。`;
+  $("progressText").textContent=`已完成 ${st.done} 次练习，答对 ${st.correct} 次，掌握 ${state.mastered.length}/${names.length} 个课堂知识点；知识库 38 个知识点掌握度见知识库页。`;
+  renderWeak();
 }
 function mIndex(m){const i=lessons[m.lesson]?lessons[m.lesson].problems.findIndex(p=>p.q===m.problem):-1;return i<0?0:i}
 function renderMistakes(){
@@ -165,17 +174,19 @@ function grade(){
   const raw=$("answer").value.trim(),p=P();
   if(!raw){fb("retry","先写下你的答案或思路，老师才能了解你卡在哪里。");return}
   state.done++;tries++;lastAns=raw;
-  if(p.answers.some(a=>same(a,raw))){
+  const isCorrect=p.answers.some(a=>same(a,raw));
+  if(isCorrect){
     state.correct++;state.solved[current+"#"+pi]=true;
     state.mistakes.forEach(m=>{if(m.lesson===current&&m.problem===p.q)m.resolved=true});
     if(lessons[current].problems.every((_,i)=>state.solved[current+"#"+i])&&!state.mastered.includes(current))state.mastered.push(current);
     fb("good",`<b>✓ 这次答对了！</b><br>${p.explain}<br><br>接下来试着用自己的话解释一下：为什么这样做？可以在下面和老师聊聊。`);
   }else{
     state.mistakes.push({lesson:current,problem:p.q,answer:raw,date:new Date().toLocaleString("zh-CN"),resolved:false});
-    if(state.mistakes.length>50)state.mistakes=state.mistakes.slice(-50);
+    if(state.mistakes.length>200)state.mistakes=state.mistakes.slice(-200);
     fb("retry",`<b>我们再检查一步。</b><br>你的答案是：${esc(raw)}<br>先别急着看答案：点“给我提示”，或把你的计算过程写出来。${tries>=3?'<br><br><button class="btn ghost" type="button" onclick="showExp()">我想看解析</button>':""}`);
   }
   saveState();updateProgress();renderSide();
+  addLocalRecord({id:genRecordId(),problemId:lessonBankId()||current+"#"+pi,pointIds:lessonPointIds(),correct:isCorrect,tries,hintsUsed:hintLv,at:new Date().toISOString(),source:"class"});
 }
 function showExp(){fb("retry",`<b>解析：</b>${P().explain}`)}
 function hint(){const hs=P().hints;if(hintLv<hs.length){fb("retry",`<b>提示 ${hintLv+1}/${hs.length}：</b>${hs[hintLv]}`);hintLv++}else fb("retry","提示用完啦。可以在下面向老师提问，让老师带你一步步想。")}
@@ -195,7 +206,7 @@ async function ask(){
   const wait={role:"s",content:"老师正在思考…"};chat.push(wait);renderChat();
   const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),35000);let out;
   try{
-    const p=P(),r=await fetch(API+"/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({lesson:current,problem:p.q,reference:p.explain,lastAnswer:lastAns,tries,hintsUsed:hintLv,messages:chat.filter(m=>m.role==="user"||m.role==="assistant").slice(-10)})});
+    const p=P(),r=await fetch(API+"/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({lesson:current,problem:p.q,reference:p.explain,lastAnswer:lastAns,tries,hintsUsed:hintLv,problemId:lessonBankId()||"",pointIds:lessonPointIds(),messages:chat.filter(m=>m.role==="user"||m.role==="assistant").slice(-10)})});
     const d=await r.json().catch(()=>({}));
     out=r.ok&&d.reply?{role:"assistant",content:d.reply}:{role:"s",content:d.error||`老师暂时没有回应（错误 ${r.status}），请稍后再试。`};
   }catch{out={role:"s",content:"网络连接失败或超时，请稍后重试。"}}
@@ -229,9 +240,383 @@ $("recognizeImage").onclick=async()=>{
 };
 $("askRecognized").onclick=()=>{const q=$("recognizedText").value.trim();if(!q){$("photoStatus").textContent="请先识别或手动填写题目。";return}showTab("class");$("askText").value="请像高中数学老师一样，先确认题意，再循序渐进地引导我解这道题。不要一开始直接给最终答案。\\n\\n题目：\\n"+q;ask();};
 
+
+/* ===== V0.5 知识库 / 本地学习记录 / 导出导入 / 推荐（完全免费方案） =====
+   学习记录只存浏览器 localStorage，后端不保存；推荐把本地记录随请求发给
+   /api/recommend 做无状态计算。换设备靠导出/导入 JSON（去重合并，不覆盖）。 */
+const RECORDS_KEY="mathmate_records_v1";
+const LESSON_POINT={"函数的概念":"kp-function-concept","函数的单调性":"kp-monotonicity","二次函数":"kp-quadratic","指数与对数":"kp-log","三角函数":"kp-trig-definition","数列":"kp-arithmetic","集合与常用逻辑用语":"kp-set-operations","不等式":"kp-inequality-properties","幂函数":"kp-power-function","平面向量":"kp-vector-coordinate","复数":"kp-complex-operations","立体几何":"kp-solid-volume","统计与概率":"kp-probability","导数及其应用":"kp-derivative-rules","空间向量与立体几何":"kp-space-vector","直线与圆":"kp-circle","圆锥曲线":"kp-conic","计数原理与随机变量":"kp-counting"};
+const POINT_LESSON={};Object.keys(LESSON_POINT).forEach(k=>POINT_LESSON[LESSON_POINT[k]]=k);
+/* 课堂每道题关联的知识点（多知识点）与对应题库 verified 题 id（无对应题为 null）。
+   38 个知识点全部入口在知识库页练习面板；课堂记录也带多 pointIds 积累掌握度。 */
+const LESSON_PROBLEM_POINTS={
+"函数的概念":[["kp-function-concept"],["kp-function-concept"]],
+"函数的单调性":[["kp-monotonicity","kp-function-concept"],["kp-monotonicity","kp-function-concept"]],
+"二次函数":[["kp-quadratic"],["kp-quadratic","kp-monotonicity"]],
+"指数与对数":[["kp-exp"],["kp-log","kp-exp"]],
+"三角函数":[["kp-trig-definition"],["kp-trig-definition"]],
+"数列":[["kp-arithmetic"],["kp-arithmetic"]],
+"集合与常用逻辑用语":[["kp-set-operations","kp-set-concept"],["kp-set-operations","kp-set-concept"]],
+"不等式":[["kp-inequality-properties"],["kp-inequality-properties"]],
+"幂函数":[["kp-power-function","kp-function-concept"],["kp-parity","kp-power-function"]],
+"平面向量":[["kp-vector-coordinate","kp-vector-operations"],["kp-vector-dot","kp-vector-coordinate"]],
+"复数":[["kp-complex-operations","kp-complex-concept"],["kp-complex-operations","kp-complex-concept"]],
+"立体几何":[["kp-solid-volume"],["kp-solid-volume"]],
+"统计与概率":[["kp-probability","kp-statistics"],["kp-probability"]],
+"导数及其应用":[["kp-derivative-rules","kp-power-function"],["kp-derivative-rules","kp-power-function"]],
+"空间向量与立体几何":[["kp-space-vector","kp-vector-dot"],["kp-space-vector","kp-vector-dot"]],
+"直线与圆":[["kp-circle","kp-line"],["kp-line"]],
+"圆锥曲线":[["kp-conic"],["kp-conic"]],
+"计数原理与随机变量":[["kp-counting"],["kp-counting"]]};
+const LESSON_BANK_ID={
+"函数的概念":["p-004",null],"函数的单调性":[null,"p-005"],"二次函数":[null,"p-007"],
+"指数与对数":["p-008","p-009"],"三角函数":["p-011",null],"数列":[null,"p-025"],
+"集合与常用逻辑用语":["p-002",null],"不等式":[null,"p-028"],"幂函数":["p-010","p-006"],
+"平面向量":["p-015",null],"复数":[null,"p-018"],"立体几何":[null,"p-020"],
+"统计与概率":["p-024",null],"导数及其应用":[null,"p-032"],
+"空间向量与立体几何":[null,"p-022"],"直线与圆":[null,"p-034"],
+"圆锥曲线":[null,"p-036"],"计数原理与随机变量":[null,null]};
+function lessonPointIds(){const a=(LESSON_PROBLEM_POINTS[current]||[])[pi];return a?a.slice():(LESSON_POINT[current]?[LESSON_POINT[current]]:[])}
+function lessonBankId(){const a=LESSON_BANK_ID[current];return a?a[pi]||null:null}
+let kbData=null;const POINT_NAMES={};let activePractice=null;
+const genRecordId=()=>"r-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+/* 匿名会话标识：仅用于后端判题尝试计数（防伪造 tries 直接看解析），
+   不是账号、不含个人信息；存 localStorage 使刷新页面计数不重置。 */
+const SESSION_KEY="mathmate_session_id";
+function practiceSessionId(){
+  try{
+    let id=localStorage.getItem(SESSION_KEY);
+    if(!id||!/^[A-Za-z0-9_-]{16,64}$/.test(id)){
+      id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,"")
+        :"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,10);
+      localStorage.setItem(SESSION_KEY,id);
+    }
+    return id;
+  }catch{return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,14)}
+}
+function legacyHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function loadRecords(){try{const a=JSON.parse(localStorage.getItem(RECORDS_KEY));return Array.isArray(a)?a.filter(r=>r&&typeof r.id==="string"):[]}catch{return[]}}
+function saveRecords(recs){try{localStorage.setItem(RECORDS_KEY,JSON.stringify(recs.slice(-5000)))}catch{}}
+let localRecords=loadRecords();
+function addLocalRecord(rec){
+  if(localRecords.some(r=>r.id===rec.id))return false;
+  localRecords.push(rec);saveRecords(localRecords);return true;
+}
+/* V0.4 旧进度（solved+mistakes）→ 本地 records（确定性 id，重复执行自动去重；旧进度保留不删） */
+function legacyRecords(){
+  const out=[];
+  Object.keys(state.solved||{}).forEach(k=>{
+    if(!state.solved[k])return;const lesson=k.split("#")[0];
+    out.push({id:"legacy-solved-"+legacyHash(k),problemId:k,pointIds:LESSON_POINT[lesson]?[LESSON_POINT[lesson]]:[],correct:true,tries:1,hintsUsed:0,at:new Date().toISOString(),source:"legacy"});
+  });
+  (state.mistakes||[]).forEach(m=>{
+    out.push({id:"legacy-mistake-"+legacyHash((m.lesson||"")+"|"+(m.problem||"")+"|"+(m.answer||"")+"|"+(m.date||"")),problemId:null,pointIds:LESSON_POINT[m.lesson]?[LESSON_POINT[m.lesson]]:[],correct:false,tries:1,hintsUsed:0,at:new Date().toISOString(),source:"legacy"});
+  });
+  return out;
+}
+function migrateLegacyToLocal(){let n=0;legacyRecords().forEach(r=>{if(addLocalRecord(r))n++});return n}
+function computeLocalMastery(records){
+  const mastery={};
+  (records||[]).forEach(r=>{(r.pointIds||[]).forEach(pid=>{
+    const m=mastery[pid]||(mastery[pid]={attempts:0,correct:0,rate:0,lastAt:null});
+    m.attempts++;if(r.correct)m.correct++;
+    if(!m.lastAt||String(r.at||"")>m.lastAt)m.lastAt=r.at||null;
+  })});
+  Object.values(mastery).forEach(m=>m.rate=m.attempts?Math.round(m.correct/m.attempts*100)/100:0);
+  return mastery;
+}
+function renderWeak(){
+  const box=$("weakList");if(!box)return;
+  const mastery=computeLocalMastery(localRecords);
+  const weak=Object.keys(mastery).filter(id=>mastery[id].attempts>=2&&mastery[id].rate<0.6)
+    .sort((a,b)=>mastery[a].rate-mastery[b].rate);
+  box.innerHTML=weak.length?weak.map(id=>{const m=mastery[id];
+    return `<div class="mistake"><strong>${esc(POINT_NAMES[id]||POINT_LESSON[id]||id)}</strong><p class="small">正确率 ${Math.round(m.rate*100)}%（${m.correct}/${m.attempts}）</p><button class="btn secondary practiceBtn" data-point="${esc(id)}" type="button">开始针对性练习</button></div>`}).join("")
+    :'<p class="small">暂无明显薄弱知识点（同一知识点练习至少 2 次后才会分析）。</p>';
+  bindPracticeButtons();
+}
+/* ---------- 导出 / 导入 JSON ---------- */
+const IMPORT_MAX_BYTES=2*1024*1024,IMPORT_MAX_RECORDS=5000;
+/* 知识库 38 个知识点 ID 白名单（与 knowledge.json 同步；知识库加载后取并集），
+   导入时 pointIds 必须是真实 ID，避免无效数据污染掌握度统计。 */
+const KNOWN_POINT_IDS=["kp-set-concept","kp-set-operations","kp-logic","kp-function-concept","kp-monotonicity","kp-parity","kp-quadratic","kp-exp","kp-log","kp-power-function","kp-trig-definition","kp-trig-identity","kp-solving-triangle","kp-vector-operations","kp-vector-coordinate","kp-vector-dot","kp-complex-concept","kp-complex-operations","kp-complex-modulus","kp-solid-volume","kp-line-plane","kp-space-vector","kp-statistics","kp-probability","kp-arithmetic","kp-geometric","kp-sequence-sum","kp-inequality-properties","kp-quadratic-inequality","kp-basic-inequality","kp-derivative-concept","kp-derivative-rules","kp-derivative-application","kp-line","kp-circle","kp-conic","kp-counting","kp-random-variable"];
+function knownPointIdSet(){
+  const s=new Set(KNOWN_POINT_IDS);
+  if(typeof kbData!=="undefined"&&kbData&&Array.isArray(kbData.points))kbData.points.forEach(p=>s.add(p.id));
+  return s;
+}
+function buildExportData(){
+  const st=derivedStats();
+  return {app:"MathMate AI",version:1,exportedAt:new Date().toISOString(),
+    records:localRecords,
+    progress:{done:st.done,correct:st.correct,mastered:state.mastered,mistakes:state.mistakes,solved:state.solved}};
+}
+const isIntIn=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
+const isStrIn=(v,hi)=>typeof v==="string"&&v.length<=hi;
+/* 严格校验：全部通过后才允许合并；任何失败都不改现有数据 */
+function validateImportData(data,byteLength){
+  const bad=error=>({ok:false,error:error+"导入已取消，本机记录未改动。"});
+  if(byteLength!==undefined&&(!Number.isFinite(byteLength)||byteLength>IMPORT_MAX_BYTES))
+    return bad("文件超过 2MB 上限，");
+  if(!data||typeof data!=="object"||Array.isArray(data))return bad("文件内容不是有效的学习记录 JSON，");
+  if(data.app!==undefined&&data.app!=="MathMate AI")return bad("不是 MathMate AI 导出的记录文件，");
+  if(data.version!==1)return bad("记录文件版本不支持（需要 version=1），");
+  if(data.exportedAt!==undefined&&(!isStrIn(data.exportedAt,40)||isNaN(Date.parse(data.exportedAt))))
+    return bad("exportedAt 格式不正确，");
+  if(!Array.isArray(data.records))return bad("记录文件缺少 records 数组，");
+  if(data.records.length>IMPORT_MAX_RECORDS)return bad(`records 超过 ${IMPORT_MAX_RECORDS} 条上限，`);
+  for(const r of data.records){
+    if(!r||typeof r!=="object"||Array.isArray(r))return bad("records 中有非对象记录，");
+    if(!isStrIn(r.id,80)||!r.id)return bad("records 中有记录缺少有效 id，");
+    if(typeof r.correct!=="boolean")return bad("records 中有记录 correct 不是布尔值，");
+    if(r.pointIds!==undefined&&(!Array.isArray(r.pointIds)||r.pointIds.length>5||r.pointIds.some(x=>!isStrIn(x,80)||!x)))
+      return bad("records 中有记录 pointIds 格式不正确，");
+    if(Array.isArray(r.pointIds)&&r.pointIds.some(x=>!knownPointIdSet().has(x)))
+      return bad("records 中有记录 pointIds 不是知识库中的真实知识点，");
+    if(r.problemId!==undefined&&r.problemId!==null&&!isStrIn(r.problemId,80))
+      return bad("records 中有记录 problemId 格式不正确，");
+    if(r.at!==undefined&&(!isStrIn(r.at,40)||isNaN(Date.parse(r.at))))return bad("records 中有记录 at 格式不正确，");
+    if(r.tries!==undefined&&!isIntIn(r.tries,1,99))return bad("records 中有记录 tries 格式不正确，");
+    if(r.hintsUsed!==undefined&&!isIntIn(r.hintsUsed,0,99))return bad("records 中有记录 hintsUsed 格式不正确，");
+    if(r.source!==undefined&&!["class","photo","practice","legacy"].includes(r.source))
+      return bad("records 中有记录 source 格式不正确，");
+  }
+  if(data.progress!==undefined){
+    const g=data.progress;
+    if(!g||typeof g!=="object"||Array.isArray(g))return bad("progress 格式不正确，");
+    if(g.done!==undefined&&!isIntIn(g.done,0,1000000))return bad("progress.done 必须是 0 到 1000000 的整数，");
+    if(g.correct!==undefined&&!isIntIn(g.correct,0,1000000))return bad("progress.correct 必须是 0 到 1000000 的整数，");
+    if(g.done!==undefined&&g.correct!==undefined&&g.correct>g.done)return bad("progress.correct 不能大于 progress.done，");
+    if(g.mastered!==undefined&&(!Array.isArray(g.mastered)||g.mastered.length>100||g.mastered.some(x=>!isStrIn(x,80)||!x)))
+      return bad("progress.mastered 格式不正确，");
+    if(Array.isArray(g.mastered)&&g.mastered.some(x=>!names.includes(x)&&!knownPointIdSet().has(x)))
+      return bad("progress.mastered 中有不是真实课程或知识点的标识，");
+    if(g.mistakes!==undefined){
+      if(!Array.isArray(g.mistakes)||g.mistakes.length>500)return bad("progress.mistakes 格式不正确或超过 500 条，");
+      for(const m of g.mistakes){
+        if(!m||typeof m!=="object"||Array.isArray(m))return bad("progress.mistakes 中有非对象条目，");
+        if(!isStrIn(m.lesson??"",80)||!isStrIn(m.problem??"",1000)||!isStrIn(m.answer??"",500)||!isStrIn(m.date??"",60))
+          return bad("progress.mistakes 中有条目字段格式不正确，");
+        if(m.resolved!==undefined&&typeof m.resolved!=="boolean")return bad("progress.mistakes 中有条目 resolved 不是布尔值，");
+      }
+    }
+    if(g.solved!==undefined){
+      if(!g.solved||typeof g.solved!=="object"||Array.isArray(g.solved))return bad("progress.solved 格式不正确，");
+      const keys=Object.keys(g.solved);
+      if(keys.length>500||keys.some(k=>k.length>120||typeof g.solved[k]!=="boolean"))
+        return bad("progress.solved 内容格式不正确，");
+      // solved 键必须是「真实课程名#题号」，题号在该课程题量范围内
+      const badSolvedKey=k=>{
+        const i=k.lastIndexOf("#");if(i<=0)return true;
+        const lesson=k.slice(0,i),idx=k.slice(i+1);
+        return !lessons[lesson]||!/^\d+$/.test(idx)||+idx>=lessons[lesson].problems.length;
+      };
+      if(keys.some(badSolvedKey))
+        return bad("progress.solved 中有不是真实课程题目的标识，");
+    }
+  }
+  return{ok:true};
+}
+/* 纯合并：先全校验再构造新对象，不修改入参；记录按 id 去重（文件内重复也去重），
+   错题按内容去重且 resolved 取或，solved 取或，mastered 取并集；
+   done/correct 从合并后记录重算并保留旧计数器下限，重复导入不重复计算。 */
+function mergeImportData(current,data,byteLength){
+  const v=validateImportData(data,byteLength);
+  if(!v.ok)return{ok:false,error:v.error,added:0,skipped:0};
+  const byId=new Map((current.records||[]).map(r=>[r.id,{...r,pointIds:(r.pointIds||[]).slice()}]));
+  let added=0,skipped=0;
+  for(const r of data.records){
+    if(byId.has(r.id)){skipped++;continue}
+    byId.set(r.id,{id:r.id,problemId:r.problemId||null,pointIds:[...new Set(r.pointIds||[])].slice(0,5),
+      correct:r.correct,tries:r.tries===undefined?1:r.tries,
+      hintsUsed:r.hintsUsed===undefined?0:r.hintsUsed,
+      at:r.at||new Date().toISOString(),source:r.source||"class"});
+    added++;
+  }
+  if(byId.size>IMPORT_MAX_RECORDS)
+    return{ok:false,error:`合并后记录将超过 ${IMPORT_MAX_RECORDS} 条上限，导入已取消，本机记录未改动。`,added:0,skipped:0};
+  const records=[...byId.values()];
+  const cur=current.progress||{done:0,correct:0,mastered:[],mistakes:[],solved:{}};
+  const imp=data.progress||{};
+  const mastered=[...new Set([...(cur.mastered||[]),...(imp.mastered||[])])];
+  const solved={};
+  [imp.solved||{},cur.solved||{}].forEach(o=>Object.keys(o).forEach(k=>{solved[k]=!!solved[k]||o[k]===true}));
+  const mKey=m=>(m.lesson||"")+"|"+(m.problem||"")+"|"+(m.answer||"")+"|"+(m.date||"");
+  const mByKey=new Map();
+  [...(cur.mistakes||[]),...(imp.mistakes||[])].forEach(m=>{
+    const k=mKey(m),old=mByKey.get(k);
+    if(old)old.resolved=!!old.resolved||!!m.resolved;
+    else mByKey.set(k,{lesson:m.lesson||"",problem:m.problem||"",answer:m.answer||"",date:m.date||"",resolved:!!m.resolved});
+  });
+  const progress={
+    done:Math.max(cur.done||0,imp.done||0,records.length),
+    correct:Math.max(cur.correct||0,imp.correct||0,records.filter(r=>r.correct).length),
+    mastered,mistakes:[...mByKey.values()].slice(-200),solved};
+  return{ok:true,added,skipped,records,progress};
+}
+function exportRecords(){
+  const blob=new Blob([JSON.stringify(buildExportData(),null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="mathmate-records-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $("importStatus").textContent=`已导出 ${localRecords.length} 条学习记录，请妥善保存文件。`;
+}
+function importRecordsFile(file){
+  const status=$("importStatus");
+  if(file.size>IMPORT_MAX_BYTES){status.textContent="导入失败：文件超过 2MB 上限，本机记录未改动。";return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let data;
+    try{data=JSON.parse(String(reader.result||""))}
+    catch{status.textContent="导入失败：文件不是有效的 JSON，本机记录未改动。";return}
+    const res=mergeImportData({records:localRecords,progress:state},data,file.size);
+    if(!res.ok){status.textContent="导入失败："+res.error;return}
+    localRecords=res.records;saveRecords(localRecords);
+    state={...state,...res.progress};saveState();
+    updateProgress();renderSide();renderCourses();renderMistakes();
+    status.textContent=`导入完成：新增 ${res.added} 条，跳过重复 ${res.skipped} 条，本机现有记录未被覆盖。`;
+  };
+  reader.onerror=()=>{status.textContent="导入失败：读取文件出错，本机记录未改动。"};
+  reader.readAsText(file);
+}
+function loadKnowledgeData(d){
+  kbData=d;(d.points||[]).forEach(p=>POINT_NAMES[p.id]=p.name);return d;
+}
+function pointMasteryText(id){
+  const m=computeLocalMastery(localRecords)[id];
+  return m?`已练 ${m.attempts} 次 · 正确率 ${Math.round(m.rate*100)}%`:"尚未练习";
+}
+function bindPracticeButtons(){
+  document.querySelectorAll(".practiceBtn").forEach(b=>b.onclick=()=>startPointPractice(b.dataset.point));
+  document.querySelectorAll(".lessonBtn").forEach(b=>b.onclick=()=>choose(b.dataset.lesson));
+}
+async function loadKnowledge(){
+  const box=$("knowledgeList");
+  try{
+    if(!kbData){
+      const r=await fetch(API+"/api/knowledge",{cache:"no-store"});const d=await r.json();
+      if(!r.ok)throw new Error(d.error||"加载失败");
+      loadKnowledgeData(d);
+    }
+    const d=kbData,nameOf=id=>POINT_NAMES[id]||id;
+    box.innerHTML=d.chapters.map(ch=>{
+      const pts=d.points.filter(p=>p.chapterId===ch.id);
+      return `<div class="mistake"><strong>${esc(ch.name)}</strong><p class="small">${esc((ch.textbooks||[]).join(" · "))}</p>`+
+        pts.map(p=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(p.name)}</b>：${esc(p.summary)}<br><span class="small">公式：${esc((p.keyFormulas||[]).join("；")||"无")} · 前置：${esc((p.prerequisites||[]).map(nameOf).join("、")||"无")} · 易错：${esc((p.commonWeaknesses||[]).join("；"))} · 已核验练习 ${d.problems.filter(x=>x.pointIds.includes(p.id)).length} 道 · ${pointMasteryText(p.id)}</span><br><button class="btn secondary practiceBtn" data-point="${esc(p.id)}" type="button" style="margin-top:8px">学习并练习这个知识点</button>${POINT_LESSON[p.id]?` <button class="btn ghost lessonBtn" data-lesson="${esc(POINT_LESSON[p.id])}" type="button" style="margin-top:8px">去对应课堂</button>`:""}</div>`).join("")+"</div>";
+    }).join("");
+    bindPracticeButtons();
+  }catch{box.innerHTML='<p class="small">知识库暂时加载失败（后端未连接），课堂和 AI 提问不受影响。</p>'}
+}
+/* 知识点练习：38 个知识点均可进入，用题库 verified 题练习，答题记录带多 pointIds 积累掌握度 */
+async function startPointPractice(pointId,problemId){
+  showTab("knowledge");
+  if(!kbData)await loadKnowledge();
+  const panel=$("practicePanel");
+  if(!kbData){panel.classList.remove("hidden");panel.innerHTML='<p class="small">知识库未加载成功，无法开始练习，请确认后端已连接后重试。</p>';return}
+  const point=kbData.points.find(p=>p.id===pointId);
+  if(!point){panel.classList.remove("hidden");panel.innerHTML='<p class="small">知识点不存在。</p>';return}
+  const probs=kbData.problems.filter(x=>x.pointIds.includes(pointId));
+  const prob=probs.find(x=>x.id===problemId)||probs[0];
+  if(!prob){panel.classList.remove("hidden");panel.innerHTML=`<p class="small">「${esc(point.name)}」暂无已核验练习题。</p>`;return}
+  activePractice={pointId,problem:prob,tries:0,hintsUsed:0,lastAnswer:"",done:false};
+  const nameOf=id=>POINT_NAMES[id]||id;
+  panel.classList.remove("hidden");
+  panel.innerHTML=`<div class="row"><strong>${esc(point.name)}</strong><span class="tag">${esc(pointMasteryText(pointId))}</span></div>
+  <p>${esc(point.summary)}</p>
+  <p class="small">公式：${esc((point.keyFormulas||[]).join("；")||"无")} · 前置：${esc((point.prerequisites||[]).map(nameOf).join("、")||"无")} · 常见薄弱点：${esc((point.commonWeaknesses||[]).join("；"))}</p>
+  <div class="sectiontitle">练习题（自编已核验，非真题 · 关联知识点：${esc(prob.pointIds.map(nameOf).join("、"))}）</div>
+  <div class="question">${esc(prob.question)}</div>
+  <div class="inputrow"><input id="practiceAnswer" maxlength="300" placeholder="写下你的答案…" autocomplete="off">
+  <button class="btn" id="practiceSubmit" type="button">提交答案</button>
+  <button class="btn ghost" id="practiceNext" type="button">换一道/下一步</button></div>
+  <div id="practiceFeedback"></div>
+  <div class="ask"><div class="sectiontitle">问 AI 老师（带本题知识点）</div>
+  <textarea id="practiceAskText" maxlength="500" placeholder="例如：这道题第一步应该想什么？"></textarea>
+  <button class="btn secondary" id="practiceAskBtn" type="button">发送问题</button>
+  <div id="practiceChat"></div></div>`;
+  $("practiceSubmit").onclick=gradePractice;
+  $("practiceAnswer").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)gradePractice()});
+  $("practiceNext").onclick=()=>{
+    const idx=probs.findIndex(x=>x.id===prob.id);
+    const nextProb=probs[(idx+1)%probs.length];
+    if(nextProb.id!==prob.id){startPointPractice(pointId,nextProb.id);return}
+    const nextIds=(point.next||[]).filter(id=>kbData.points.some(p=>p.id===id));
+    if(nextIds.length)startPointPractice(nextIds[0]);
+    else $("practiceFeedback").innerHTML='<div class="feedback good">这个知识点暂时没有下一题了，可以回到推荐列表选择下一步。</div>';
+  };
+  $("practiceAskBtn").onclick=askPractice;
+  if(panel.scrollIntoView)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function gradePractice(){
+  if(!activePractice)return;
+  const raw=$("practiceAnswer").value.trim(),fbBox=$("practiceFeedback");
+  if(!raw){fbBox.innerHTML='<div class="feedback retry">先写下你的答案，老师才能了解你卡在哪里。</div>';return}
+  activePractice.tries++;activePractice.lastAnswer=raw;
+  let d;
+  try{
+    const r=await fetch(API+"/api/practice/check",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({problemId:activePractice.problem.id,answer:raw,sessionId:practiceSessionId()})});
+    d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||`判题失败（${r.status}）`);
+  }catch(e){fbBox.innerHTML=`<div class="feedback retry">${esc(e.message||"判题服务未连接，本次未记录。")}</div>`;return}
+  const pointIds=(d.pointIds&&d.pointIds.length?d.pointIds:activePractice.problem.pointIds).slice();
+  addLocalRecord({id:genRecordId(),problemId:activePractice.problem.id,pointIds,
+    correct:!!d.correct,tries:activePractice.tries,hintsUsed:activePractice.hintsUsed,
+    at:new Date().toISOString(),source:"practice"});
+  state.done++;if(d.correct)state.correct++;
+  if(!d.correct){
+    state.mistakes.push({lesson:POINT_NAMES[activePractice.pointId]||activePractice.pointId,
+      problem:activePractice.problem.question,answer:raw,date:new Date().toLocaleString("zh-CN"),resolved:false});
+    if(state.mistakes.length>200)state.mistakes=state.mistakes.slice(-200);
+  }else{
+    state.mistakes.forEach(m=>{if(m.problem===activePractice.problem.question)m.resolved=true});
+  }
+  saveState();updateProgress();
+  fbBox.innerHTML=d.correct
+    ?`<div class="feedback good"><b>✓ 答对了！</b><br>${esc(d.explanation||"")}<br><br>下一步：点“换一道/下一步”继续，或回推荐列表看新的推荐。</div>`
+    :`<div class="feedback retry"><b>我们再检查一步。</b><br>${esc(d.hint||"")}${d.explanation?`<br><br>解析：${esc(d.explanation)}`:`<br>可以修改答案再提交，或在下面问 AI 老师。${d.attemptsBeforeExplanation>0?`再尝试 ${d.attemptsBeforeExplanation} 次后可查看解析。`:""}`}</div>`;
+  loadRecommend();
+}
+async function askPractice(){
+  if(!activePractice)return;
+  const q=$("practiceAskText").value.trim();if(!q)return;
+  const box=$("practiceChat");
+  box.innerHTML='<div class="msg s">老师正在思考…</div>';
+  try{
+    const r=await fetch(API+"/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({lesson:POINT_NAMES[activePractice.pointId]||"",problem:activePractice.problem.question,
+        reference:"",lastAnswer:activePractice.lastAnswer,tries:activePractice.tries,hintsUsed:activePractice.hintsUsed,
+        problemId:activePractice.problem.id,pointIds:activePractice.problem.pointIds.slice(),
+        messages:[{role:"user",content:q}]})});
+    const d=await r.json().catch(()=>({}));
+    box.innerHTML=r.ok&&d.reply?`<div class="msg a">${esc(d.reply).replace(/\n/g,"<br>")}</div>`
+      :`<div class="msg s">${esc(d.error||"老师暂时没有回应，请稍后再试。")}</div>`;
+  }catch{box.innerHTML='<div class="msg s">网络连接失败或超时，请稍后重试。</div>'}
+}
+async function loadRecommend(){
+  const box=$("recommendList");
+  try{
+    const mistakes=state.mistakes.filter(m=>!m.resolved).map(m=>({pointIds:LESSON_POINT[m.lesson]?[LESSON_POINT[m.lesson]]:[]}));
+    const r=await fetch(API+"/api/recommend",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({records:localRecords.slice(-500),mistakes})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||"加载失败");
+    box.innerHTML=d.recommendations.length?d.recommendations.map(x=>`<div class="mistake"><strong>${esc(x.name)}</strong><span class="tag">${esc(x.chapterName)}</span><p class="small">${esc(x.reason)} · ${pointMasteryText(x.pointId)}</p><button class="btn secondary practiceBtn" data-point="${esc(x.pointId)}" type="button">开始学习练习</button>${POINT_LESSON[x.pointId]?` <button class="btn ghost lessonBtn" data-lesson="${esc(POINT_LESSON[x.pointId])}" type="button">去对应课堂</button>`:""}</div>`).join("")
+      :'<p class="small">暂无推荐，先完成几道练习。</p>';
+    bindPracticeButtons();
+  }catch{box.innerHTML='<p class="small">推荐暂时加载失败（后端未连接）。</p>'}
+}
+$("exportBtn").onclick=exportRecords;
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(f)importRecordsFile(f);
+  e.target.value="";
+});
+
 function resetProgress(){
   if(!confirm("确定清空这台设备上的 MathMate AI 学习记录吗？此操作无法撤销。"))return;
-  state=freshState();saveState();updateProgress();renderSide();renderCourses();renderMistakes();
+  state=freshState();localRecords=[];saveRecords(localRecords);saveState();updateProgress();renderSide();renderCourses();renderMistakes();
 }
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $("submit").onclick=grade;
@@ -241,6 +626,6 @@ $("nextP").onclick=()=>{pi=(pi+1)%lessons[current].problems.length;renderProblem
 $("askBtn").onclick=ask;
 $("askText").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!e.isComposing)ask()});
 $("onlyOpen").onchange=renderMistakes;$("resetProgress").onclick=resetProgress;
-renderLesson();updateProgress();renderChat();checkAI();
+migrateLegacyToLocal();renderLesson();updateProgress();renderChat();checkAI();
 </script>
 </body></html>

@@ -1,0 +1,1216 @@
+{
+  "version": "1.0",
+  "problems": [
+    {
+      "id": "p-001",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-set",
+      "pointIds": [
+        "kp-set-concept"
+      ],
+      "difficulty": 1,
+      "question": "集合 A={1,2,3}，元素 2 与集合 A 的关系是什么？（用符号表示）",
+      "answer": "2∈A",
+      "acceptedAnswers": [
+        "2∈A",
+        "∈",
+        "属于"
+      ],
+      "steps": [
+        "2 是 A 中的元素",
+        "所以 2∈A"
+      ],
+      "commonMistakes": [
+        "把 ∈ 写成 ⊆"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-002",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-set",
+      "pointIds": [
+        "kp-set-operations"
+      ],
+      "difficulty": 1,
+      "question": "A={1,2,3}，B={2,3,4}，求 A∩B。",
+      "answer": "{2,3}",
+      "acceptedAnswers": [
+        "{2,3}",
+        "2,3"
+      ],
+      "steps": [
+        "交集取共同元素",
+        "共同元素是 2、3"
+      ],
+      "commonMistakes": [
+        "把交集写成并集 {1,2,3,4}"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-003",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-set",
+      "pointIds": [
+        "kp-logic"
+      ],
+      "difficulty": 2,
+      "question": "“x>2”是“x>1”的什么条件？（填充分/必要/充要）",
+      "answer": "充分条件",
+      "acceptedAnswers": [
+        "充分条件",
+        "充分"
+      ],
+      "steps": [
+        "x>2 能推出 x>1",
+        "x>1 不能推出 x>2",
+        "所以是充分不必要条件"
+      ],
+      "commonMistakes": [
+        "充分与必要方向弄反"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-004",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-function",
+      "pointIds": [
+        "kp-function-concept"
+      ],
+      "difficulty": 1,
+      "question": "已知 f(x)=2x+1，求 f(3)。",
+      "answer": "7",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "steps": [
+        "代入 x=3",
+        "f(3)=2×3+1=7"
+      ],
+      "commonMistakes": [
+        "把 f(3) 理解为 f 乘 3"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-005",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-function",
+      "pointIds": [
+        "kp-monotonicity",
+        "kp-function-concept"
+      ],
+      "difficulty": 1,
+      "question": "函数 f(x)=−3x+2 在实数范围内单调递增还是递减？",
+      "answer": "单调递减",
+      "acceptedAnswers": [
+        "单调递减",
+        "递减"
+      ],
+      "steps": [
+        "一次项系数 −3<0",
+        "x 增大时 f(x) 减小"
+      ],
+      "commonMistakes": [
+        "只看常数项判断"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-006",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-function",
+      "pointIds": [
+        "kp-parity"
+      ],
+      "difficulty": 1,
+      "question": "判断 f(x)=x³ 是奇函数还是偶函数。",
+      "answer": "奇函数",
+      "acceptedAnswers": [
+        "奇函数",
+        "奇"
+      ],
+      "steps": [
+        "f(−x)=(−x)³=−x³=−f(x)",
+        "所以是奇函数"
+      ],
+      "commonMistakes": [
+        "不检查定义域对称性"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-007",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-function",
+      "pointIds": [
+        "kp-quadratic",
+        "kp-monotonicity"
+      ],
+      "difficulty": 2,
+      "question": "二次函数 y=x²−4x+3 的顶点横坐标是多少？",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "steps": [
+        "顶点横坐标 x=−b/(2a)",
+        "a=1，b=−4，得 x=4/2=2"
+      ],
+      "commonMistakes": [
+        "公式漏负号得 −2"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-008",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-exp-log",
+      "pointIds": [
+        "kp-exp"
+      ],
+      "difficulty": 1,
+      "question": "计算 2⁴ 的值。",
+      "answer": "16",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "steps": [
+        "2⁴=2×2×2×2",
+        "结果为 16"
+      ],
+      "commonMistakes": [
+        "算成 2×4=8"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-009",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-exp-log",
+      "pointIds": [
+        "kp-log",
+        "kp-exp"
+      ],
+      "difficulty": 1,
+      "question": "计算 log₂16 的值。",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "steps": [
+        "设 log₂16=x，则 2ˣ=16",
+        "2⁴=16，所以 x=4"
+      ],
+      "commonMistakes": [
+        "把底数与真数弄反"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-010",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-exp-log",
+      "pointIds": [
+        "kp-power-function",
+        "kp-function-concept"
+      ],
+      "difficulty": 1,
+      "question": "函数 y=x² 的定义域是什么？",
+      "answer": "R（全体实数）",
+      "acceptedAnswers": [
+        "R",
+        "全体实数",
+        "实数集",
+        "(-∞,+∞)"
+      ],
+      "steps": [
+        "任意实数都可以平方",
+        "定义域为 R"
+      ],
+      "commonMistakes": [
+        "误以为 x 不能为负"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-011",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-trig",
+      "pointIds": [
+        "kp-trig-definition"
+      ],
+      "difficulty": 1,
+      "question": "sin 30° 的值是多少？",
+      "answer": "1/2",
+      "acceptedAnswers": [
+        "1/2",
+        "0.5"
+      ],
+      "steps": [
+        "30° 所对直角边是斜边的一半",
+        "sin30°=1/2"
+      ],
+      "commonMistakes": [
+        "与 cos30° 混淆"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-012",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-trig",
+      "pointIds": [
+        "kp-trig-identity",
+        "kp-trig-definition"
+      ],
+      "difficulty": 2,
+      "question": "已知 sinθ=3/5 且 θ 为锐角，求 cosθ。",
+      "answer": "4/5",
+      "acceptedAnswers": [
+        "4/5",
+        "0.8"
+      ],
+      "steps": [
+        "sin²θ+cos²θ=1",
+        "cos²θ=1−9/25=16/25",
+        "θ 为锐角，cosθ>0，得 4/5"
+      ],
+      "commonMistakes": [
+        "开方不讨论正负"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-013",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-trig",
+      "pointIds": [
+        "kp-solving-triangle",
+        "kp-trig-identity"
+      ],
+      "difficulty": 2,
+      "question": "三角形两边长为 3、4，夹角为 90°，求第三边长。",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "steps": [
+        "由余弦定理 c²=3²+4²−2×3×4×cos90°",
+        "cos90°=0，c²=25",
+        "c=5"
+      ],
+      "commonMistakes": [
+        "夹角不是所求边的对角时套错公式"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-014",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-vector",
+      "pointIds": [
+        "kp-vector-operations"
+      ],
+      "difficulty": 1,
+      "question": "向量 a 与 −a 的关系是什么？（方向与长度）",
+      "answer": "长度相等，方向相反",
+      "acceptedAnswers": [
+        "长度相等，方向相反",
+        "方向相反，长度相等",
+        "方向相反"
+      ],
+      "steps": [
+        "数乘 −1 不改变长度",
+        "方向变为相反"
+      ],
+      "commonMistakes": [
+        "以为 −a 长度也变号"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-015",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-vector",
+      "pointIds": [
+        "kp-vector-coordinate",
+        "kp-vector-operations"
+      ],
+      "difficulty": 1,
+      "question": "a=(1,2)，b=(3,−1)，求 a+b。",
+      "answer": "(4,1)",
+      "acceptedAnswers": [
+        "(4,1)",
+        "4,1"
+      ],
+      "steps": [
+        "对应坐标相加",
+        "a+b=(1+3,2−1)=(4,1)"
+      ],
+      "commonMistakes": [
+        "坐标交叉相加"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-016",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-vector",
+      "pointIds": [
+        "kp-vector-dot",
+        "kp-vector-coordinate"
+      ],
+      "difficulty": 2,
+      "question": "a=(2,1)，b=(1,−2)，求 a·b，并判断 a 与 b 是否垂直。",
+      "answer": "a·b=0，垂直",
+      "acceptedAnswers": [
+        "a·b=0，垂直",
+        "0，垂直",
+        "垂直"
+      ],
+      "steps": [
+        "a·b=2×1+1×(−2)=0",
+        "非零向量数量积为 0，所以垂直"
+      ],
+      "commonMistakes": [
+        "把数量积结果写成向量"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-017",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-complex",
+      "pointIds": [
+        "kp-complex-concept"
+      ],
+      "difficulty": 1,
+      "question": "复数 z=3−2i 的实部和虚部分别是多少？",
+      "answer": "实部 3，虚部 −2",
+      "acceptedAnswers": [
+        "实部 3，虚部 −2",
+        "3，-2"
+      ],
+      "steps": [
+        "z=a+bi 中 a 为实部、b 为虚部",
+        "a=3，b=−2"
+      ],
+      "commonMistakes": [
+        "虚部写成 −2i"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-018",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-complex",
+      "pointIds": [
+        "kp-complex-operations",
+        "kp-complex-concept"
+      ],
+      "difficulty": 2,
+      "question": "计算 (1+i)(1−i)。",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "steps": [
+        "用平方差：(1+i)(1−i)=1−i²",
+        "i²=−1，结果为 2"
+      ],
+      "commonMistakes": [
+        "忘记 i²=−1 得 0"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-019",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-complex",
+      "pointIds": [
+        "kp-complex-modulus",
+        "kp-complex-concept"
+      ],
+      "difficulty": 1,
+      "question": "求复数 z=3+4i 的模。",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "steps": [
+        "|z|=√(3²+4²)",
+        "=√25=5"
+      ],
+      "commonMistakes": [
+        "忘记开方得 25"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-020",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-solid",
+      "pointIds": [
+        "kp-solid-volume"
+      ],
+      "difficulty": 1,
+      "question": "底面积为 12、高为 5 的棱柱体积是多少？",
+      "answer": "60",
+      "acceptedAnswers": [
+        "60"
+      ],
+      "steps": [
+        "V=Sh",
+        "V=12×5=60"
+      ],
+      "commonMistakes": [
+        "把高当作侧棱长"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-021",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-solid",
+      "pointIds": [
+        "kp-line-plane",
+        "kp-solid-volume"
+      ],
+      "difficulty": 3,
+      "question": "直线 a 与平面 α 平行，平面 α 内有一条直线 b，a 与 b 一定平行吗？",
+      "answer": "不一定，可能异面",
+      "acceptedAnswers": [
+        "不一定，可能异面",
+        "不一定",
+        "可能异面"
+      ],
+      "steps": [
+        "线面平行只保证 a 与 α 无公共点",
+        "a 与 α 内直线可能平行也可能异面"
+      ],
+      "commonMistakes": [
+        "把线面平行误推为与面内所有直线平行"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-022",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-solid",
+      "pointIds": [
+        "kp-space-vector",
+        "kp-vector-dot"
+      ],
+      "difficulty": 2,
+      "question": "a=(1,2,0)，b=(2,−1,3)，求 a·b。",
+      "answer": "0",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "steps": [
+        "a·b=1×2+2×(−1)+0×3",
+        "=2−2+0=0"
+      ],
+      "commonMistakes": [
+        "漏掉第三个坐标的乘积"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-023",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-statistics",
+      "pointIds": [
+        "kp-statistics"
+      ],
+      "difficulty": 1,
+      "question": "数据 2、4、6 的平均数是多少？",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "steps": [
+        "平均数=(2+4+6)/3",
+        "=12/3=4"
+      ],
+      "commonMistakes": [
+        "忘记除以数据个数"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-024",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修二"
+      ],
+      "chapterId": "ch-statistics",
+      "pointIds": [
+        "kp-probability",
+        "kp-statistics"
+      ],
+      "difficulty": 1,
+      "question": "掷一枚均匀骰子一次，点数为偶数的概率是多少？",
+      "answer": "1/2",
+      "acceptedAnswers": [
+        "1/2",
+        "0.5"
+      ],
+      "steps": [
+        "偶数点有 2、4、6，共 3 个",
+        "总结果 6 个，概率 3/6=1/2"
+      ],
+      "commonMistakes": [
+        "有利结果数错"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-025",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-sequence",
+      "pointIds": [
+        "kp-arithmetic"
+      ],
+      "difficulty": 2,
+      "question": "等差数列首项为 2，公差为 3，求第 10 项。",
+      "answer": "29",
+      "acceptedAnswers": [
+        "29"
+      ],
+      "steps": [
+        "a₁₀=a₁+9d",
+        "=2+9×3=29"
+      ],
+      "commonMistakes": [
+        "用 a₁+10d 得 32"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-026",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-sequence",
+      "pointIds": [
+        "kp-geometric",
+        "kp-exp"
+      ],
+      "difficulty": 2,
+      "question": "等比数列首项为 1，公比为 2，求第 5 项。",
+      "answer": "16",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "steps": [
+        "a₅=a₁q⁴",
+        "=1×2⁴=16"
+      ],
+      "commonMistakes": [
+        "指数写成 5 得 32"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-027",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-sequence",
+      "pointIds": [
+        "kp-sequence-sum",
+        "kp-arithmetic"
+      ],
+      "difficulty": 3,
+      "question": "计算 1/(1×2)+1/(2×3)+1/(3×4) 的值。",
+      "answer": "3/4",
+      "acceptedAnswers": [
+        "3/4",
+        "0.75"
+      ],
+      "steps": [
+        "裂项：1/(n(n+1))=1/n−1/(n+1)",
+        "原式=(1−1/2)+(1/2−1/3)+(1/3−1/4)=1−1/4=3/4"
+      ],
+      "commonMistakes": [
+        "裂项后剩余项数错"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-028",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-inequality",
+      "pointIds": [
+        "kp-inequality-properties"
+      ],
+      "difficulty": 1,
+      "question": "解不等式 −2x<6。",
+      "answer": "x>−3",
+      "acceptedAnswers": [
+        "x>−3",
+        "x>-3",
+        "(-3,+∞)"
+      ],
+      "steps": [
+        "两边除以 −2",
+        "除以负数不等号变向，得 x>−3"
+      ],
+      "commonMistakes": [
+        "忘记变号得 x<−3"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-029",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-inequality",
+      "pointIds": [
+        "kp-quadratic-inequality",
+        "kp-quadratic"
+      ],
+      "difficulty": 2,
+      "question": "解不等式 x²−3x+2<0。",
+      "answer": "1<x<2",
+      "acceptedAnswers": [
+        "1<x<2",
+        "(1,2)"
+      ],
+      "steps": [
+        "因式分解 (x−1)(x−2)<0",
+        "抛物线开口向上，小于 0 在两根之间",
+        "解集 1<x<2"
+      ],
+      "commonMistakes": [
+        "解集取两根之外"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-030",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-inequality",
+      "pointIds": [
+        "kp-basic-inequality",
+        "kp-inequality-properties"
+      ],
+      "difficulty": 3,
+      "question": "x>0 时，求 x+1/x 的最小值。",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "steps": [
+        "由基本不等式 x+1/x≥2√(x·1/x)=2",
+        "x=1 时取等号，最小值 2"
+      ],
+      "commonMistakes": [
+        "不写取等条件"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-031",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-derivative",
+      "pointIds": [
+        "kp-derivative-concept",
+        "kp-quadratic"
+      ],
+      "difficulty": 2,
+      "question": "曲线 y=x² 在 x=1 处切线的斜率是多少？",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "steps": [
+        "y'=2x",
+        "x=1 时斜率=2"
+      ],
+      "commonMistakes": [
+        "把函数值 1 当作斜率"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-032",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-derivative",
+      "pointIds": [
+        "kp-derivative-rules",
+        "kp-power-function"
+      ],
+      "difficulty": 2,
+      "question": "求 f(x)=3x²−2x 的导数。",
+      "answer": "f'(x)=6x−2",
+      "acceptedAnswers": [
+        "6x−2",
+        "6x-2"
+      ],
+      "steps": [
+        "(3x²)'=6x",
+        "(−2x)'=−2",
+        "f'(x)=6x−2"
+      ],
+      "commonMistakes": [
+        "指数不减 1"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-033",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-derivative",
+      "pointIds": [
+        "kp-derivative-application",
+        "kp-derivative-rules",
+        "kp-monotonicity"
+      ],
+      "difficulty": 3,
+      "question": "f(x)=x³−3x，求 f(x) 的单调递增区间。",
+      "answer": "(−∞,−1) 和 (1,+∞)",
+      "acceptedAnswers": [
+        "(−∞,−1) 和 (1,+∞)",
+        "x<-1或x>1",
+        "(−∞,−1)∪(1,+∞)"
+      ],
+      "steps": [
+        "f'(x)=3x²−3=3(x−1)(x+1)",
+        "f'(x)>0 得 x<−1 或 x>1"
+      ],
+      "commonMistakes": [
+        "把递增区间写成 −1<x<1"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-034",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修一"
+      ],
+      "chapterId": "ch-analytic",
+      "pointIds": [
+        "kp-line"
+      ],
+      "difficulty": 1,
+      "question": "直线 y=2x+1 的斜率是多少？",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "steps": [
+        "与 y=kx+b 对照",
+        "k=2"
+      ],
+      "commonMistakes": [
+        "把截距 1 当作斜率"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-035",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修一"
+      ],
+      "chapterId": "ch-analytic",
+      "pointIds": [
+        "kp-circle",
+        "kp-line"
+      ],
+      "difficulty": 2,
+      "question": "圆 (x−1)²+(y+2)²=9 的圆心和半径分别是多少？",
+      "answer": "圆心 (1,−2)，半径 3",
+      "acceptedAnswers": [
+        "圆心 (1,−2)，半径 3",
+        "(1,-2)，3"
+      ],
+      "steps": [
+        "与 (x−a)²+(y−b)²=r² 对照",
+        "a=1，b=−2，r=3"
+      ],
+      "commonMistakes": [
+        "圆心纵坐标符号看反、半径写 9"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-036",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修一"
+      ],
+      "chapterId": "ch-analytic",
+      "pointIds": [
+        "kp-conic"
+      ],
+      "difficulty": 2,
+      "question": "椭圆 x²/16+y²/9=1 的长半轴长和短半轴长分别是多少？",
+      "answer": "长半轴 4，短半轴 3",
+      "acceptedAnswers": [
+        "长半轴 4，短半轴 3",
+        "4，3"
+      ],
+      "steps": [
+        "较大分母 16 对应长半轴平方",
+        "长半轴=4，短半轴=√9=3"
+      ],
+      "commonMistakes": [
+        "把分母本身当作半轴长"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-037",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修三"
+      ],
+      "chapterId": "ch-counting",
+      "pointIds": [
+        "kp-counting",
+        "kp-probability"
+      ],
+      "difficulty": 2,
+      "question": "从 4 名学生中选 2 人参加活动（不分工），有多少种选法？",
+      "answer": "6",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "steps": [
+        "组合 C(4,2)=4×3/2",
+        "=6 种"
+      ],
+      "commonMistakes": [
+        "用排列得 12"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-038",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题，未标注教材页码",
+      "textbooks": [
+        "人教A版选择性必修三"
+      ],
+      "chapterId": "ch-counting",
+      "pointIds": [
+        "kp-random-variable",
+        "kp-probability"
+      ],
+      "difficulty": 2,
+      "question": "随机变量 X 取 0、1 的概率分别为 0.4、0.6，求 E(X)。",
+      "answer": "0.6",
+      "acceptedAnswers": [
+        "0.6",
+        "3/5"
+      ],
+      "steps": [
+        "E(X)=0×0.4+1×0.6",
+        "=0.6"
+      ],
+      "commonMistakes": [
+        "把期望算成概率之和"
+      ],
+      "status": "verified",
+      "verifiedBy": "开发时人工核验（答案与步骤逐题复核）",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "p-draft-001",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题；草稿，未核验，不得用于教学",
+      "textbooks": [
+        "人教A版必修一"
+      ],
+      "chapterId": "ch-function",
+      "pointIds": [
+        "kp-function-concept"
+      ],
+      "difficulty": 2,
+      "question": "（草稿示例）求函数 f(x)=√(x−1) 的定义域。",
+      "answer": "x≥1（待核验）",
+      "steps": [
+        "待核验"
+      ],
+      "commonMistakes": [
+        "待补充"
+      ],
+      "status": "draft",
+      "verifiedBy": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "p-draft-002",
+      "type": "practice",
+      "source": "自编",
+      "sourceNote": "MathMate 自编练习，非真题；草稿，未核验，不得用于教学",
+      "textbooks": [
+        "人教A版选择性必修二"
+      ],
+      "chapterId": "ch-derivative",
+      "pointIds": [
+        "kp-derivative-application"
+      ],
+      "difficulty": 3,
+      "question": "（草稿示例）讨论 f(x)=x³−ax 的单调性。",
+      "answer": "待核验",
+      "steps": [
+        "待核验"
+      ],
+      "commonMistakes": [
+        "待补充"
+      ],
+      "status": "draft",
+      "verifiedBy": null,
+      "verifiedAt": null
+    }
+  ]
+}

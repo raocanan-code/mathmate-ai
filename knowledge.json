@@ -1,0 +1,1097 @@
+{
+  "version": "1.0",
+  "note": "章节按高中数学知识体系组织，教材版本仅作对应参考，不含教材页码；内容为自编概括。",
+  "chapters": [
+    {
+      "id": "ch-set",
+      "name": "集合与常用逻辑用语",
+      "textbooks": [
+        "人教A版必修一",
+        "北师大版必修一"
+      ],
+      "order": 1
+    },
+    {
+      "id": "ch-function",
+      "name": "函数",
+      "textbooks": [
+        "人教A版必修一",
+        "北师大版必修一"
+      ],
+      "order": 2
+    },
+    {
+      "id": "ch-exp-log",
+      "name": "指数函数与对数函数",
+      "textbooks": [
+        "人教A版必修一",
+        "北师大版必修一"
+      ],
+      "order": 3
+    },
+    {
+      "id": "ch-trig",
+      "name": "三角函数",
+      "textbooks": [
+        "人教A版必修一",
+        "北师大版必修二"
+      ],
+      "order": 4
+    },
+    {
+      "id": "ch-vector",
+      "name": "平面向量",
+      "textbooks": [
+        "人教A版必修二",
+        "北师大版必修二"
+      ],
+      "order": 5
+    },
+    {
+      "id": "ch-complex",
+      "name": "复数",
+      "textbooks": [
+        "人教A版必修二",
+        "北师大版必修二"
+      ],
+      "order": 6
+    },
+    {
+      "id": "ch-solid",
+      "name": "立体几何",
+      "textbooks": [
+        "人教A版必修二",
+        "北师大版必修二"
+      ],
+      "order": 7
+    },
+    {
+      "id": "ch-statistics",
+      "name": "统计与概率",
+      "textbooks": [
+        "人教A版必修二",
+        "北师大版必修一"
+      ],
+      "order": 8
+    },
+    {
+      "id": "ch-inequality",
+      "name": "不等式",
+      "textbooks": [
+        "人教A版必修一",
+        "北师大版必修一"
+      ],
+      "order": 9
+    },
+    {
+      "id": "ch-sequence",
+      "name": "数列",
+      "textbooks": [
+        "人教A版选择性必修二",
+        "北师大版选择性必修二"
+      ],
+      "order": 10
+    },
+    {
+      "id": "ch-derivative",
+      "name": "导数及其应用",
+      "textbooks": [
+        "人教A版选择性必修二",
+        "北师大版选择性必修二"
+      ],
+      "order": 11
+    },
+    {
+      "id": "ch-analytic",
+      "name": "解析几何",
+      "textbooks": [
+        "人教A版选择性必修一",
+        "北师大版选择性必修一"
+      ],
+      "order": 12
+    },
+    {
+      "id": "ch-counting",
+      "name": "计数原理与随机变量",
+      "textbooks": [
+        "人教A版选择性必修三",
+        "北师大版选择性必修一"
+      ],
+      "order": 13
+    }
+  ],
+  "points": [
+    {
+      "id": "kp-set-concept",
+      "chapterId": "ch-set",
+      "name": "集合的概念",
+      "aliases": [
+        "集合",
+        "元素",
+        "属于",
+        "子集"
+      ],
+      "summary": "集合是由确定的对象组成的整体，对象称为元素；A⊆B 表示 A 的每个元素都是 B 的元素。",
+      "keyFormulas": [
+        "a∈A",
+        "A⊆B"
+      ],
+      "prerequisites": [],
+      "next": [
+        "kp-set-operations",
+        "kp-function-concept"
+      ],
+      "commonWeaknesses": [
+        "混淆元素与集合的符号",
+        "忘记空集是任何集合的子集"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-set-operations",
+      "chapterId": "ch-set",
+      "name": "集合的运算",
+      "aliases": [
+        "交集",
+        "并集",
+        "补集",
+        "集合与常用逻辑用语"
+      ],
+      "summary": "交集取共同元素，并集取全部元素，补集取全集中不属于该集合的元素。",
+      "keyFormulas": [
+        "A∩B",
+        "A∪B",
+        "∁UA"
+      ],
+      "prerequisites": [
+        "kp-set-concept"
+      ],
+      "next": [
+        "kp-inequality-properties"
+      ],
+      "commonWeaknesses": [
+        "交集与并集混淆",
+        "补集忘记先明确全集"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-logic",
+      "chapterId": "ch-set",
+      "name": "充分条件与必要条件",
+      "aliases": [
+        "充分条件",
+        "必要条件",
+        "充要条件",
+        "常用逻辑用语"
+      ],
+      "summary": "p⇒q 时 p 是 q 的充分条件，q 是 p 的必要条件；两者互推时互为充要条件。",
+      "keyFormulas": [
+        "p⇒q"
+      ],
+      "prerequisites": [
+        "kp-set-concept"
+      ],
+      "next": [
+        "kp-function-concept"
+      ],
+      "commonWeaknesses": [
+        "充分与必要方向弄反",
+        "只凭语感不看推出关系"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-function-concept",
+      "chapterId": "ch-function",
+      "name": "函数的概念",
+      "aliases": [
+        "函数定义",
+        "f(x)",
+        "定义域",
+        "值域"
+      ],
+      "summary": "对定义域中每一个 x，都有唯一确定的 y 与它对应；定义域、值域、对应法则构成函数三要素。",
+      "keyFormulas": [
+        "y=f(x)"
+      ],
+      "prerequisites": [
+        "kp-set-concept"
+      ],
+      "next": [
+        "kp-monotonicity",
+        "kp-parity",
+        "kp-quadratic"
+      ],
+      "commonWeaknesses": [
+        "混淆定义域与值域",
+        "认为一个 y 不能对应多个 x",
+        "忽略题目给出的定义域"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-monotonicity",
+      "chapterId": "ch-function",
+      "name": "函数的单调性",
+      "aliases": [
+        "单调递增",
+        "单调递减",
+        "增函数",
+        "减函数"
+      ],
+      "summary": "在区间内 x₁<x₂ 时恒有 f(x₁)<f(x₂) 为单调递增，反之为单调递减，必须写清区间。",
+      "keyFormulas": [
+        "x₁<x₂⇒f(x₁)<f(x₂)"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-quadratic",
+        "kp-derivative-application"
+      ],
+      "commonWeaknesses": [
+        "漏写单调区间",
+        "把单调递增理解成函数值为正"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-parity",
+      "chapterId": "ch-function",
+      "name": "函数的奇偶性",
+      "aliases": [
+        "奇函数",
+        "偶函数",
+        "奇偶性"
+      ],
+      "summary": "定义域关于原点对称时，f(−x)=f(x) 为偶函数，f(−x)=−f(x) 为奇函数。",
+      "keyFormulas": [
+        "f(−x)=f(x)",
+        "f(−x)=−f(x)"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-power-function",
+        "kp-trig-definition"
+      ],
+      "commonWeaknesses": [
+        "忘记先检查定义域是否关于原点对称"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-quadratic",
+      "chapterId": "ch-function",
+      "name": "二次函数",
+      "aliases": [
+        "抛物线",
+        "顶点",
+        "对称轴",
+        "配方法"
+      ],
+      "summary": "y=ax²+bx+c（a≠0）图像为抛物线，对称轴 x=−b/(2a)，a 的符号决定开口方向。",
+      "keyFormulas": [
+        "y=ax²+bx+c",
+        "x=−b/(2a)"
+      ],
+      "prerequisites": [
+        "kp-function-concept",
+        "kp-monotonicity"
+      ],
+      "next": [
+        "kp-quadratic-inequality",
+        "kp-derivative-application"
+      ],
+      "commonWeaknesses": [
+        "顶点横坐标公式漏负号",
+        "忘记 a≠0"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-exp",
+      "chapterId": "ch-exp-log",
+      "name": "指数与指数函数",
+      "aliases": [
+        "指数运算",
+        "指数函数",
+        "幂的运算"
+      ],
+      "summary": "aᵐ·aⁿ=aᵐ⁺ⁿ；指数函数 y=aˣ 要求 a>0 且 a≠1，a>1 时递增，0<a<1 时递减。",
+      "keyFormulas": [
+        "aᵐ·aⁿ=aᵐ⁺ⁿ",
+        "y=aˣ (a>0,a≠1)"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-log"
+      ],
+      "commonWeaknesses": [
+        "忽略底数限制 a>0 且 a≠1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-log",
+      "chapterId": "ch-exp-log",
+      "name": "对数与对数函数",
+      "aliases": [
+        "对数",
+        "log",
+        "对数函数",
+        "指数与对数"
+      ],
+      "summary": "logₐN=b ⇔ aᵇ=N（a>0，a≠1，N>0）；对数函数与同底指数函数互为反函数。",
+      "keyFormulas": [
+        "logₐN=b⇔aᵇ=N",
+        "logₐ(MN)=logₐM+logₐN"
+      ],
+      "prerequisites": [
+        "kp-exp"
+      ],
+      "next": [
+        "kp-derivative-rules"
+      ],
+      "commonWeaknesses": [
+        "忘记真数必须大于 0",
+        "把 logₐ(M+N) 错拆成两项"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-power-function",
+      "chapterId": "ch-exp-log",
+      "name": "幂函数",
+      "aliases": [
+        "y=x^α",
+        "幂函数"
+      ],
+      "summary": "形如 y=x^α（α 为常数）的函数称为幂函数，定义域随 α 不同而不同。",
+      "keyFormulas": [
+        "y=x^α"
+      ],
+      "prerequisites": [
+        "kp-function-concept",
+        "kp-parity"
+      ],
+      "next": [
+        "kp-derivative-rules"
+      ],
+      "commonWeaknesses": [
+        "把所有幂函数都当作在全体实数上有定义"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-trig-definition",
+      "chapterId": "ch-trig",
+      "name": "任意角的三角函数",
+      "aliases": [
+        "三角函数",
+        "sin",
+        "cos",
+        "tan",
+        "单位圆",
+        "弧度"
+      ],
+      "summary": "单位圆上点 (x,y) 对应 sinθ=y、cosθ=x、tanθ=y/x；180°=π rad。",
+      "keyFormulas": [
+        "sinθ=y",
+        "cosθ=x",
+        "180°=π rad"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-trig-identity",
+        "kp-solving-triangle"
+      ],
+      "commonWeaknesses": [
+        "角度制与弧度制混用",
+        "忽略正切函数的定义域"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-trig-identity",
+      "chapterId": "ch-trig",
+      "name": "三角恒等变换",
+      "aliases": [
+        "同角三角函数",
+        "诱导公式",
+        "两角和差",
+        "二倍角"
+      ],
+      "summary": "同角关系 sin²θ+cos²θ=1；两角和差与二倍角公式用于化简求值。",
+      "keyFormulas": [
+        "sin²θ+cos²θ=1",
+        "sin2θ=2sinθcosθ"
+      ],
+      "prerequisites": [
+        "kp-trig-definition"
+      ],
+      "next": [
+        "kp-solving-triangle"
+      ],
+      "commonWeaknesses": [
+        "公式符号记错",
+        "开方时忘记讨论正负"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-solving-triangle",
+      "chapterId": "ch-trig",
+      "name": "解三角形",
+      "aliases": [
+        "正弦定理",
+        "余弦定理",
+        "解三角形"
+      ],
+      "summary": "正弦定理 a/sinA=b/sinB=c/sinC=2R；余弦定理 c²=a²+b²−2ab·cosC。",
+      "keyFormulas": [
+        "a/sinA=2R",
+        "c²=a²+b²−2ab·cosC"
+      ],
+      "prerequisites": [
+        "kp-trig-definition",
+        "kp-vector-dot"
+      ],
+      "next": [
+        "kp-vector-dot"
+      ],
+      "commonWeaknesses": [
+        "边角对应关系弄错",
+        "用正弦定理时漏掉多解情况"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-vector-operations",
+      "chapterId": "ch-vector",
+      "name": "平面向量的线性运算",
+      "aliases": [
+        "平面向量",
+        "向量加法",
+        "数乘向量"
+      ],
+      "summary": "向量既有大小又有方向；加法遵循平行四边形或三角形法则，数乘改变长度，负数乘反向。",
+      "keyFormulas": [
+        "a+b",
+        "λa"
+      ],
+      "prerequisites": [],
+      "next": [
+        "kp-vector-coordinate",
+        "kp-vector-dot"
+      ],
+      "commonWeaknesses": [
+        "向量相等只看大小不看方向"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-vector-coordinate",
+      "chapterId": "ch-vector",
+      "name": "平面向量的坐标表示",
+      "aliases": [
+        "向量坐标",
+        "坐标运算"
+      ],
+      "summary": "a=(x₁,y₁)，b=(x₂,y₂) 时 a+b=(x₁+x₂,y₁+y₂)，λa=(λx₁,λy₁)。",
+      "keyFormulas": [
+        "a+b=(x₁+x₂,y₁+y₂)"
+      ],
+      "prerequisites": [
+        "kp-vector-operations"
+      ],
+      "next": [
+        "kp-vector-dot",
+        "kp-space-vector"
+      ],
+      "commonWeaknesses": [
+        "坐标对应相加时符号出错"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-vector-dot",
+      "chapterId": "ch-vector",
+      "name": "平面向量的数量积",
+      "aliases": [
+        "数量积",
+        "点乘",
+        "向量垂直"
+      ],
+      "summary": "a·b=|a||b|cosθ=x₁x₂+y₁y₂；非零向量垂直当且仅当数量积为 0。",
+      "keyFormulas": [
+        "a·b=x₁x₂+y₁y₂"
+      ],
+      "prerequisites": [
+        "kp-vector-coordinate"
+      ],
+      "next": [
+        "kp-solving-triangle",
+        "kp-space-vector"
+      ],
+      "commonWeaknesses": [
+        "把数量积当作向量",
+        "垂直条件忘记非零前提"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-complex-concept",
+      "chapterId": "ch-complex",
+      "name": "复数的概念",
+      "aliases": [
+        "复数",
+        "虚数单位",
+        "实部",
+        "虚部"
+      ],
+      "summary": "z=a+bi（a,b 为实数，i²=−1），a 为实部，b 为虚部；相等当且仅当实部、虚部分别相等。",
+      "keyFormulas": [
+        "z=a+bi",
+        "i²=−1"
+      ],
+      "prerequisites": [],
+      "next": [
+        "kp-complex-operations"
+      ],
+      "commonWeaknesses": [
+        "虚部写成 bi 而不是 b"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-complex-operations",
+      "chapterId": "ch-complex",
+      "name": "复数的四则运算",
+      "aliases": [
+        "复数运算",
+        "共轭复数"
+      ],
+      "summary": "复数加减实部虚部分别合并；乘法按多项式展开并用 i²=−1 化简；除法分子分母同乘分母的共轭复数。",
+      "keyFormulas": [
+        "(a+bi)(c+di)=(ac−bd)+(ad+bc)i"
+      ],
+      "prerequisites": [
+        "kp-complex-concept"
+      ],
+      "next": [
+        "kp-complex-modulus"
+      ],
+      "commonWeaknesses": [
+        "展开时忘记 i²=−1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-complex-modulus",
+      "chapterId": "ch-complex",
+      "name": "复数的模与几何意义",
+      "aliases": [
+        "复数的模",
+        "复平面",
+        "模长"
+      ],
+      "summary": "复数 z=a+bi 对应复平面点 (a,b)，模 |z|=√(a²+b²)。",
+      "keyFormulas": [
+        "|z|=√(a²+b²)"
+      ],
+      "prerequisites": [
+        "kp-complex-concept"
+      ],
+      "next": [
+        "kp-circle"
+      ],
+      "commonWeaknesses": [
+        "模的公式忘记开方"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-solid-volume",
+      "chapterId": "ch-solid",
+      "name": "空间几何体的表面积与体积",
+      "aliases": [
+        "立体几何",
+        "棱柱体积",
+        "球的体积",
+        "表面积"
+      ],
+      "summary": "棱柱体积 V=Sh（S 为底面积，h 为高）；球体积 V=4πR³/3，表面积 S=4πR²。",
+      "keyFormulas": [
+        "V=Sh",
+        "V球=4πR³/3"
+      ],
+      "prerequisites": [],
+      "next": [
+        "kp-line-plane"
+      ],
+      "commonWeaknesses": [
+        "底面积与侧面积混淆",
+        "高与侧棱长混淆"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-line-plane",
+      "chapterId": "ch-solid",
+      "name": "直线与平面的位置关系",
+      "aliases": [
+        "线面平行",
+        "线面垂直",
+        "面面平行",
+        "立体几何证明"
+      ],
+      "summary": "证明线面平行、垂直须明确判定定理及其条件，不能只凭图形直观。",
+      "keyFormulas": [
+        "a∥α",
+        "a⊥α"
+      ],
+      "prerequisites": [
+        "kp-solid-volume"
+      ],
+      "next": [
+        "kp-space-vector"
+      ],
+      "commonWeaknesses": [
+        "图形看起来垂直就当作已证明",
+        "判定定理条件写不全"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-space-vector",
+      "chapterId": "ch-solid",
+      "name": "空间向量与立体几何",
+      "aliases": [
+        "空间向量",
+        "空间向量坐标"
+      ],
+      "summary": "空间向量 (x,y,z) 的加法、数乘、数量积都可按坐标进行，可用于证明平行垂直与求角。",
+      "keyFormulas": [
+        "a·b=x₁x₂+y₁y₂+z₁z₂"
+      ],
+      "prerequisites": [
+        "kp-vector-dot",
+        "kp-line-plane"
+      ],
+      "next": [
+        "kp-line-plane"
+      ],
+      "commonWeaknesses": [
+        "坐标对应相乘时漏项"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-statistics",
+      "chapterId": "ch-statistics",
+      "name": "统计",
+      "aliases": [
+        "平均数",
+        "中位数",
+        "方差",
+        "标准差",
+        "抽样"
+      ],
+      "summary": "用样本估计总体；平均数反映集中趋势，方差、标准差反映离散程度。",
+      "keyFormulas": [
+        "方差 s²=Σ(xᵢ−x̄)²/n"
+      ],
+      "prerequisites": [],
+      "next": [
+        "kp-probability"
+      ],
+      "commonWeaknesses": [
+        "把样本结论当作总体精确值"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-probability",
+      "chapterId": "ch-statistics",
+      "name": "概率",
+      "aliases": [
+        "古典概型",
+        "互斥事件",
+        "独立事件",
+        "统计与概率"
+      ],
+      "summary": "古典概型 P(A)=A 包含的基本事件数/基本事件总数；互斥与独立是不同概念。",
+      "keyFormulas": [
+        "P(A)=m/n"
+      ],
+      "prerequisites": [
+        "kp-statistics",
+        "kp-set-operations"
+      ],
+      "next": [
+        "kp-random-variable"
+      ],
+      "commonWeaknesses": [
+        "把互斥误认为独立",
+        "基本事件不等可能时套用古典概型"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-arithmetic",
+      "chapterId": "ch-sequence",
+      "name": "等差数列",
+      "aliases": [
+        "等差数列",
+        "公差",
+        "数列"
+      ],
+      "summary": "相邻两项差为常数 d；aₙ=a₁+(n−1)d，Sₙ=n(a₁+aₙ)/2。",
+      "keyFormulas": [
+        "aₙ=a₁+(n−1)d",
+        "Sₙ=n(a₁+aₙ)/2"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-geometric",
+        "kp-sequence-sum"
+      ],
+      "commonWeaknesses": [
+        "通项公式中 n−1 写成 n"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-geometric",
+      "chapterId": "ch-sequence",
+      "name": "等比数列",
+      "aliases": [
+        "等比数列",
+        "公比"
+      ],
+      "summary": "相邻两项比为常数 q（前项不为 0）；aₙ=a₁qⁿ⁻¹。",
+      "keyFormulas": [
+        "aₙ=a₁qⁿ⁻¹"
+      ],
+      "prerequisites": [
+        "kp-arithmetic",
+        "kp-exp"
+      ],
+      "next": [
+        "kp-sequence-sum"
+      ],
+      "commonWeaknesses": [
+        "求和时不讨论 q=1",
+        "指数 n−1 写错"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-sequence-sum",
+      "chapterId": "ch-sequence",
+      "name": "数列求和",
+      "aliases": [
+        "数列求和",
+        "裂项相消",
+        "错位相减"
+      ],
+      "summary": "等差、等比用求和公式；形如 1/(n(n+1)) 可裂项相消；等差乘等比常用错位相减。",
+      "keyFormulas": [
+        "1/(n(n+1))=1/n−1/(n+1)"
+      ],
+      "prerequisites": [
+        "kp-arithmetic",
+        "kp-geometric"
+      ],
+      "next": [],
+      "commonWeaknesses": [
+        "裂项后首尾剩余项数错"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-inequality-properties",
+      "chapterId": "ch-inequality",
+      "name": "不等式的性质",
+      "aliases": [
+        "不等式",
+        "不等式性质",
+        "解不等式"
+      ],
+      "summary": "两边加减同数方向不变；乘除正数方向不变，乘除负数方向改变。",
+      "keyFormulas": [
+        "a>b,c<0⇒ac<bc"
+      ],
+      "prerequisites": [
+        "kp-set-operations"
+      ],
+      "next": [
+        "kp-quadratic-inequality",
+        "kp-basic-inequality"
+      ],
+      "commonWeaknesses": [
+        "乘除负数忘记变号"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kp-quadratic-inequality",
+      "chapterId": "ch-inequality",
+      "name": "一元二次不等式",
+      "aliases": [
+        "二次不等式",
+        "解集"
+      ],
+      "summary": "结合对应二次函数图像与方程的根确定解集，注意开口方向与根的大小。",
+      "keyFormulas": [
+        "ax²+bx+c>0"
+      ],
+      "prerequisites": [
+        "kp-quadratic",
+        "kp-inequality-properties"
+      ],
+      "next": [
+        "kp-derivative-application"
+      ],
+      "commonWeaknesses": [
+        "解集区间方向取反"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-basic-inequality",
+      "chapterId": "ch-inequality",
+      "name": "基本不等式",
+      "aliases": [
+        "基本不等式",
+        "均值不等式",
+        "最值"
+      ],
+      "summary": "a,b>0 时 (a+b)/2≥√(ab)，当且仅当 a=b 时取等号；使用须满足一正、二定、三相等。",
+      "keyFormulas": [
+        "(a+b)/2≥√(ab)"
+      ],
+      "prerequisites": [
+        "kp-inequality-properties"
+      ],
+      "next": [
+        "kp-derivative-application"
+      ],
+      "commonWeaknesses": [
+        "忽略取等条件",
+        "a,b 非正时套用"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-derivative-concept",
+      "chapterId": "ch-derivative",
+      "name": "导数的概念",
+      "aliases": [
+        "导数",
+        "切线斜率",
+        "瞬时变化率",
+        "导数及其应用"
+      ],
+      "summary": "导数描述函数在某点的瞬时变化率，也等于曲线在该点切线的斜率。",
+      "keyFormulas": [
+        "f'(x₀)=lim Δy/Δx"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-derivative-rules"
+      ],
+      "commonWeaknesses": [
+        "把导数值与函数值混淆"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-derivative-rules",
+      "chapterId": "ch-derivative",
+      "name": "导数的运算",
+      "aliases": [
+        "求导公式",
+        "导数运算"
+      ],
+      "summary": "(xⁿ)'=nxⁿ⁻¹，常数导数为 0；和、差、积、商有对应求导法则。",
+      "keyFormulas": [
+        "(xⁿ)'=nxⁿ⁻¹",
+        "(eˣ)'=eˣ",
+        "(lnx)'=1/x"
+      ],
+      "prerequisites": [
+        "kp-derivative-concept",
+        "kp-power-function",
+        "kp-log"
+      ],
+      "next": [
+        "kp-derivative-application"
+      ],
+      "commonWeaknesses": [
+        "复合函数求导漏乘内层导数"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-derivative-application",
+      "chapterId": "ch-derivative",
+      "name": "导数与函数的单调性、极值",
+      "aliases": [
+        "导数应用",
+        "极值",
+        "单调性与导数"
+      ],
+      "summary": "区间内 f'(x)>0 函数递增，f'(x)<0 递减；极值点处导数变号。",
+      "keyFormulas": [
+        "f'(x)>0⇒递增"
+      ],
+      "prerequisites": [
+        "kp-derivative-rules",
+        "kp-monotonicity"
+      ],
+      "next": [],
+      "commonWeaknesses": [
+        "导数为 0 就断定是极值点",
+        "忘记定义域限制"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-line",
+      "chapterId": "ch-analytic",
+      "name": "直线的方程",
+      "aliases": [
+        "直线方程",
+        "斜率",
+        "直线与圆"
+      ],
+      "summary": "斜截式 y=kx+b，k 为斜率；两直线平行斜率相等（斜率都存在时），垂直斜率乘积为 −1。",
+      "keyFormulas": [
+        "y=kx+b"
+      ],
+      "prerequisites": [
+        "kp-function-concept"
+      ],
+      "next": [
+        "kp-circle"
+      ],
+      "commonWeaknesses": [
+        "斜率不存在的直线漏讨论"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-circle",
+      "chapterId": "ch-analytic",
+      "name": "圆的方程",
+      "aliases": [
+        "圆的方程",
+        "圆心",
+        "半径",
+        "直线与圆"
+      ],
+      "summary": "标准方程 (x−a)²+(y−b)²=r²，圆心 (a,b)，半径 r；直线与圆位置关系可比较圆心到直线距离与 r。",
+      "keyFormulas": [
+        "(x−a)²+(y−b)²=r²"
+      ],
+      "prerequisites": [
+        "kp-line"
+      ],
+      "next": [
+        "kp-conic"
+      ],
+      "commonWeaknesses": [
+        "半径写成 r² 的值",
+        "圆心坐标符号看反"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-conic",
+      "chapterId": "ch-analytic",
+      "name": "圆锥曲线",
+      "aliases": [
+        "椭圆",
+        "双曲线",
+        "抛物线",
+        "圆锥曲线"
+      ],
+      "summary": "椭圆到两焦点距离之和为定值 2a；双曲线距离之差的绝对值为 2a；抛物线到焦点与准线距离相等。",
+      "keyFormulas": [
+        "x²/a²+y²/b²=1",
+        "y²=2px"
+      ],
+      "prerequisites": [
+        "kp-circle"
+      ],
+      "next": [],
+      "commonWeaknesses": [
+        "椭圆 a,b,c 关系 c²=a²−b² 与双曲线混淆"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "kp-counting",
+      "chapterId": "ch-counting",
+      "name": "计数原理",
+      "aliases": [
+        "分类加法",
+        "分步乘法",
+        "排列",
+        "组合",
+        "计数原理与随机变量"
+      ],
+      "summary": "分类用加法、分步用乘法；排列与顺序有关，组合与顺序无关。",
+      "keyFormulas": [
+        "C(n,m)=n!/(m!(n−m)!)"
+      ],
+      "prerequisites": [
+        "kp-probability"
+      ],
+      "next": [
+        "kp-random-variable"
+      ],
+      "commonWeaknesses": [
+        "排列与组合混淆",
+        "重复计数或遗漏"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kp-random-variable",
+      "chapterId": "ch-counting",
+      "name": "离散型随机变量",
+      "aliases": [
+        "随机变量",
+        "分布列",
+        "数学期望"
+      ],
+      "summary": "离散型随机变量的分布列给出每个取值的概率，概率之和为 1；期望 E(X)=Σxᵢpᵢ。",
+      "keyFormulas": [
+        "E(X)=Σxᵢpᵢ"
+      ],
+      "prerequisites": [
+        "kp-probability",
+        "kp-counting"
+      ],
+      "next": [],
+      "commonWeaknesses": [
+        "分布列概率之和不为 1 未检查"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

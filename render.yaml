@@ -1,3 +1,5 @@
+# MathMate AI 完全免费部署：Render free 实例，无 Persistent Disk、无数据库、无收费资源。
+# 学习记录只存浏览器 localStorage，后端不写文件；知识库/题库为静态 JSON，随代码部署。
 services:
   - type: web
     name: mathmate-ai
