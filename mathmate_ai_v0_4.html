@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>MathMate AI · 高中数学私人教师</title>
+<style>
+:root{--bg:#f4f6fb;--ink:#172033;--muted:#718096;--line:#e6eaf1;--brand:#6558e8;--brand2:#8d83ff;--navy:#101827;--card:#fff;--green:#16845b;--red:#c45151}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:22px}.top{background:linear-gradient(120deg,#111b2d,#26395b);color:white;border-radius:24px;padding:28px 30px;position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-50px;top:-125px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.logo{width:42px;height:42px;border-radius:13px;background:#a79fff;color:#18213a;display:grid;place-items:center;font-size:23px}.eyebrow{font-size:12px;letter-spacing:.12em;color:#b9c5dc;margin-top:26px}.top h1{font-size:clamp(27px,4vw,42px);margin:8px 0}.top p{color:#c6d0e2;margin:0;max-width:600px;line-height:1.7}.stats{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.stat{background:#ffffff12;border:1px solid #ffffff18;border-radius:12px;padding:10px 14px;font-size:13px}.nav{display:flex;gap:8px;margin:18px 0}.nav button{border:0;background:transparent;color:#657086;padding:11px 18px;border-radius:12px;font-weight:650}.nav button.active{background:#e9e7ff;color:#5145c9}.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.panel,.maincard{background:var(--card);border:1px solid var(--line);border-radius:18px}.panel{padding:18px;height:max-content}.panel h3{font-size:14px;margin:0 0 14px}.course{display:block;width:100%;text-align:left;border:1px solid transparent;background:white;border-radius:11px;padding:11px 12px;color:#48546a;margin:5px 0}.course.active{background:#f0efff;border-color:#dcd8ff;color:#5145c9;font-weight:700}.small{font-size:12px;color:var(--muted);line-height:1.6}.maincard{padding:24px;min-height:500px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:11px;color:#18835c;background:#e9f8f1;padding:5px 9px;border-radius:99px;font-weight:700}.maincard h2{font-size:25px;margin:8px 0}.lesson{background:#f7f8fc;border:1px solid #edf0f5;border-radius:14px;padding:18px;margin:17px 0;line-height:1.85}.formula{font-family:Georgia,serif;font-size:25px;text-align:center;background:white;border:1px solid var(--line);padding:15px;border-radius:10px;margin:12px 0}.sectiontitle{font-size:14px;font-weight:750;margin:22px 0 10px}.question{font-size:17px;line-height:1.7}.inputrow{display:flex;gap:9px;margin-top:14px}.inputrow input,.ask textarea{min-width:0;flex:1;border:1px solid #dce2ec;border-radius:10px;padding:12px;outline:none}.inputrow input:focus,.ask textarea:focus{border-color:var(--brand)}.btn{border:0;background:var(--brand);color:white;border-radius:10px;padding:11px 16px;font-weight:700}.btn.secondary{background:#f0efff;color:#5145c9}.btn.ghost{background:#f4f6fa;color:#526078}.feedback{padding:13px;border-radius:11px;margin-top:13px;line-height:1.65;font-size:14px}.good{background:#eaf8f1;color:#176b4d}.retry{background:#fff4e9;color:#89521e}.ask{margin-top:22px}.ask textarea{width:100%;min-height:82px;resize:vertical}.ask .btn{margin-top:9px}.chatreply{background:#f2f3ff;border-left:3px solid var(--brand);padding:13px;border-radius:9px;margin-top:12px;line-height:1.7;font-size:14px}.hidden{display:none!important}.coursegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.coursebox{border:1px solid var(--line);padding:16px;border-radius:13px;cursor:pointer}.coursebox:hover{border-color:#bcb5ff;background:#faf9ff}.coursebox strong{display:block;margin-bottom:6px}.meter{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:var(--brand);width:0}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{border:1px solid var(--line);border-radius:13px;padding:17px}.metric b{font-size:25px;display:block}.foot{text-align:center;color:#98a1b1;font-size:11px;padding:22px 0}.mistake{border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0}.mistake strong{display:block;margin-bottom:5px}.mistake p{margin:4px 0}.notice{background:#fff8e9;border:1px solid #f4e4b9;color:#775c24;padding:12px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:16px}
+@media(max-width:720px){.shell{padding:12px}.top{padding:22px 19px;border-radius:18px}.layout{grid-template-columns:1fr}.panel{padding:14px}.panel .coursewrap{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.maincard{padding:18px}.coursegrid{grid-template-columns:1fr}.metricgrid{grid-template-columns:1fr 1fr}.inputrow{flex-wrap:wrap}.inputrow input{flex-basis:100%}.nav{overflow:auto}.nav button{white-space:nowrap}.top:after{opacity:.4}}
+.chat{display:flex;flex-direction:column;gap:9px;margin-top:10px}.msg{max-width:92%;padding:11px 13px;border-radius:12px;line-height:1.7;font-size:14px;word-break:break-word}.msg.u{align-self:flex-end;background:#e9e7ff}.msg.a{align-self:flex-start;background:#f2f3ff;border-left:3px solid var(--brand)}.msg.s{align-self:center;background:#fff8e9;color:#775c24;font-size:12px}.mistake .btn{margin:6px 6px 0 0;padding:8px 13px}.mistake .tag{margin-left:6px}.coursebox .meter{margin:10px 0 6px}.course{white-space:nowrap}:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(min-width:721px) and (max-width:960px){.layout{grid-template-columns:200px 1fr}}
+@media(max-width:720px){body{padding-bottom:76px}.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;overflow:visible}.nav button{flex:1;padding:10px 2px;font-size:13px}.panel .coursewrap{display:flex;overflow-x:auto;gap:6px}.course{width:auto;flex:none;margin:0}.panel .notice{display:none}.inputrow .btn{flex:1}.msg{max-width:100%}}
+.photoPanel{border:1px solid var(--line);background:#fafbff;border-radius:15px;padding:18px;margin:16px 0}.photoPanel input[type=file]{display:block;margin:12px 0;max-width:100%}.photoPreview{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto;border-radius:12px;border:1px solid var(--line);background:white}.photoPanel textarea{display:block;width:100%;min-height:130px;margin:10px 0 14px;border:1px solid #dce2ec;border-radius:10px;padding:12px;resize:vertical}.photoPanel .small{display:block;margin-top:12px}@media(max-width:600px){.photoPanel{padding:13px}.nav{overflow-x:auto}.nav button{white-space:nowrap;padding:10px 13px}}\n</style></head><body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">∑</div><div>MathMate AI<div style="font-size:11px;font-weight:500;color:#b9c5dc">高中数学 · 私人教师</div></div></div>
+ <div class="eyebrow">私人数学教师</div>
+ <h1>让数学，真正学得明白。</h1>
+ <p>不急着给答案。先了解你怎么想，再用适合你的方式讲清楚每一步。</p>
+ <div class="stats"><div class="stat">📘 高中数学</div><div class="stat">👩‍🏫 一对一引导式教学</div><div class="stat">📱 手机 / 电脑适配</div></div>
+</header>
+<nav class="nav" aria-label="主导航">
+ <button class="active" data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
+</nav>
+<section id="classView" class="layout">
+ <aside class="panel"><h3>课程目录</h3><div class="coursewrap" id="courseList"></div><div class="notice">学习建议：每天专注一个小知识点。先理解，再练习，不靠刷题硬撑。</div></aside>
+ <main class="maincard">
+  <div class="row"><span class="small">当前课程 · 高中数学</span><span class="tag">循序渐进</span></div>
+  <h2 id="lessonTitle"></h2><div class="small" id="lessonSubtitle"></div>
+  <div class="lesson" id="lessonBody"></div>
+  <div class="row"><div class="sectiontitle" id="pTitle"></div><button class="btn ghost" id="nextP" type="button">换一题</button></div>
+  <div class="question" id="problem"></div>
+  <div class="inputrow"><input id="answer" maxlength="200" placeholder="写下你的答案或思路…" autocomplete="off"><button class="btn" id="submit" type="button">提交给老师</button><button class="btn ghost" id="hint" type="button">给我提示</button></div>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="ask"><div class="row"><div class="sectiontitle">随时向老师提问</div><span class="small" id="aiStatus">正在检测 AI 服务…</span></div>
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <textarea id="askText" maxlength="500" placeholder="例如：为什么一个 x 不能对应两个不同的 y？（Ctrl+Enter 发送）"></textarea><button class="btn secondary" id="askBtn" type="button">发送问题</button></div>
+ </main>
+</section>
+<section id="coursesView" class="maincard hidden"><h2>课程中心</h2><p class="small">按高中数学主要知识模块组织课程。每个模块包含概念讲解、易错点、例题与分层练习。点击课程进入课堂。</p><div class="coursegrid" id="courseGrid"></div></section>
+<section id="photoView" class="maincard hidden">
+ <h2>拍照识题</h2><p class="small">上传一道高中数学题，AI 先识别题目。请核对识别结果，再交给老师讲解。</p>
+ <div class="photoPanel">
+  <label class="small" for="photoFile">拍摄或选择题目图片（JPG / PNG / WEBP，最大 5MB）</label>
+  <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+  <img id="photoPreview" class="photoPreview hidden" alt="题目图片预览">
+  <div class="row" style="justify-content:flex-start;margin-top:12px;flex-wrap:wrap">
+   <button class="btn" id="recognizeImage" type="button">识别题目</button>
+   <button class="btn ghost" id="clearImage" type="button">重新选择</button>
+  </div>
+  <div id="photoStatus" class="small" aria-live="polite"></div>
+  <label class="small" for="recognizedText">识别结果（可以手动修改）</label>
+  <textarea id="recognizedText" maxlength="3000" placeholder="识别出的数学题会显示在这里……"></textarea>
+  <button class="btn secondary" id="askRecognized" type="button">确认题目，交给 AI 老师讲解</button>
+ </div>
+ <div class="notice">图片只会在本次识别请求中发送到你配置的 Groq 服务，不会保存到 MathMate 服务器。识别结果请先核对，尤其是负号、指数、根号和几何符号。</div>
+</section>
+<section id="mistakesView" class="maincard hidden"><div class="row"><h2>错题本</h2><label class="small"><input type="checkbox" id="onlyOpen" checked> 只看未解决</label></div><p class="small">答错的题会自动记录。点“重做”回到课堂再试一次，做对后会自动标记为已解决。</p><div id="mistakeBook"></div></section>
+<section id="progressView" class="maincard hidden"><h2>我的学习档案</h2><p class="small">学习记录保存在当前设备浏览器中；清除浏览器数据或更换设备后不会自动同步。</p><div class="metricgrid" style="margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="metric"><span class="small">已完成练习</span><b id="doneCount">0</b></div><div class="metric"><span class="small">正确次数</span><b id="correctCount">0</b></div><div class="metric"><span class="small">已掌握知识点</span><b id="masteredCount">0</b></div><div class="metric"><span class="small">待解决错题</span><b id="openCount">0</b></div></div><div class="sectiontitle">学习进度</div><div class="meter"><span id="progressBar"></span></div><p class="small" id="progressText"></p><button class="btn ghost" id="resetProgress" type="button" style="margin-top:14px">清空本机学习记录</button><div class="notice">学习记录只保存在本浏览器。向 AI 老师提问时，当前题目和你的提问内容会发送给你自己部署的后端；不会发送姓名等个人信息。</div></section>
+<div class="foot">MathMate AI · 版本 0.4 · 课程扩充 + AI 引导 + 拍照识题</div>
+</div>
+<script>
+const lessons={
+"函数的概念":{sub:"从生活中的对应关系理解函数",body:`<b>1. 函数是什么</b><br>函数描述两个变量之间的确定对应关系。对定义域中的每一个 x，都有唯一确定的 y 与它对应。<br><br><div class="formula">y=f(x)</div><b>2. 三个核心概念</b><br>定义域：允许输入的 x 的集合；值域：所有实际输出 f(x) 组成的集合；对应法则：说明怎样由 x 得到 f(x)。<br><br><b>3. 例子</b><br>若 f(x)=2x+1，定义域为 R，则 f(3)=2×3+1=7。注意 f(3) 表示函数值，不是 f 与 3 相乘。<br><br><b>4. 判断是不是函数</b><br>检查每个允许的输入是否都有输出，以及输出是否唯一。不同输入可以对应同一个输出。<br><br><b>常见错误：</b>把定义域和值域混淆；认为一个 y 不能对应多个 x；忽略题目给出的定义域。`,problem:"已知 f(x) = 2x + 1，当 x = 3 时，f(3) 等于多少？",hint:"把 x = 3 代入表达式。先算 2 × 3，再加 1。",answers:["7"],explain:"将 x = 3 代入：f(3) = 2 × 3 + 1 = 7。"},
+"函数的单调性":{sub:"观察自变量变化时函数值如何变化",body:`<b>1. 单调递增</b><br>在区间 I 内任取 x₁、x₂，若 x₁&lt;x₂ 都能推出 f(x₁)&lt;f(x₂)，则函数在 I 上单调递增。<br><br><div class="formula">x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂)</div><b>2. 单调递减</b><br>若 x₁&lt;x₂ 总能推出 f(x₁)&gt;f(x₂)，则函数在 I 上单调递减。<br><br><b>3. 证明方法</b><br>常用定义法：设 x₁&lt;x₂，计算 f(x₂)−f(x₁)，再判断差的正负。学习导数后，也可利用导数符号判断可导函数的单调性。<br><br><b>4. 必须写清区间</b><br>同一个函数可能在不同区间上有不同单调性。<br><br><b>常见错误：</b>只看图像的大致走势；把单调递增理解成函数值必须为正；漏写区间。`,problem:"函数 f(x) = 2x + 1 在实数范围内是单调递增还是单调递减？",hint:"取两个数 x₁ < x₂，比较 2x₁ + 1 和 2x₂ + 1。",answers:["递增","增","单调递增","递增函数"],explain:"因为 2 > 0，x 增大时 2x + 1 也增大，所以它在实数范围内单调递增。"},
+"二次函数":{sub:"从表达式认识抛物线",body:`<b>1. 一般式</b><br><div class="formula">y=ax²+bx+c，a≠0</div>图像是抛物线。a&gt;0 开口向上，a&lt;0 开口向下。<br><br><b>2. 顶点与对称轴</b><br>顶点横坐标为 x=−b/(2a)，对称轴为 x=−b/(2a)。把横坐标代回函数可求顶点纵坐标。<br><br><b>3. 配方法</b><br>把二次函数化为 y=a(x−h)²+k，可以直接看出顶点为 (h,k)，也能判断最值。<br><br><b>4. 与 x 轴交点</b><br>令 y=0，得到一元二次方程。判别式 Δ=b²−4ac 决定实数根个数，也决定抛物线与 x 轴交点个数。<br><br><b>常见错误：</b>顶点横坐标公式漏掉负号；把开口方向和最值混淆；忘记 a≠0。`,problem:"函数 y = x² 的图像开口朝上还是朝下？",hint:"看二次项系数 a 的正负。",answers:["上","向上","开口向上","朝上"],explain:"这里 a = 1，大于 0，所以抛物线开口向上。"},
+"指数与对数":{sub:"理解乘方与反向提问",body:`<b>1. 指数运算</b><br><div class="formula">aᵐ·aⁿ=aᵐ⁺ⁿ，(aᵐ)ⁿ=aᵐⁿ</div>指数函数 y=aˣ 中，底数满足 a&gt;0 且 a≠1。<br><br><b>2. 对数的含义</b><br><div class="formula">logₐ N=b ⇔ aᵇ=N</div>其中 a&gt;0、a≠1、N&gt;0。对数是指数运算的逆运算。<br><br><b>3. 图像性质</b><br>a&gt;1 时指数函数递增；0&lt;a&lt;1 时递减。对数函数与同底数指数函数互为反函数。<br><br><b>4. 常用公式</b><br>logₐ(MN)=logₐM+logₐN；logₐ(M/N)=logₐM−logₐN（M、N 均为正数）。<br><br><b>常见错误：</b>忘记真数必须大于 0；忽略底数限制；把 logₐ(M+N) 错拆成两项。`,problem:"计算 2⁴，结果是多少？",hint:"2⁴ 表示 4 个 2 相乘。",answers:["16"],explain:"2⁴ = 2 × 2 × 2 × 2 = 16。"},
+"三角函数":{sub:"角度与三角函数值",body:`<b>1. 三角函数定义</b><br>在直角三角形中，sinθ=对边/斜边，cosθ=邻边/斜边，tanθ=对边/邻边。推广到单位圆后，可研究任意角。<br><br><b>2. 特殊角</b><br>30°、45°、60° 的正弦、余弦和正切值是基础，需要结合三角形理解。<br><br><b>3. 弧度制</b><br>角度与弧度满足 180°=π rad。弧长公式 l=rα（α 用弧度表示）。<br><br><b>4. 周期与诱导</b><br>正弦、余弦函数的周期为 2π，正切函数的周期为 π。利用单位圆和诱导公式化简三角函数值。<br><br><b>常见错误：</b>角度制和弧度制混用；记错特殊角数值；忽略正切函数的定义域。`,problem:"sin 30° 的值是多少？（可写小数或分数）",hint:"回忆 30°、45°、60° 这组特殊角的正弦值。",answers:["0.5","1/2","二分之一","0.50"],explain:"sin 30° = 1/2 = 0.5。"},
+"数列":{sub:"从规律发现下一项",body:`<b>1. 数列与通项</b><br>数列是按一定顺序排列的一列数，aₙ 表示第 n 项。通项公式可以直接表示项数 n 与项 aₙ 的关系。<br><br><b>2. 等差数列</b><br>相邻两项的差为常数 d，称为公差。<div class="formula">aₙ=a₁+(n−1)d</div>前 n 项和：Sₙ=n(a₁+aₙ)/2。<br><br><b>3. 等比数列</b><br>相邻两项的比为常数 q（前项不为 0），称为公比。aₙ=a₁qⁿ⁻¹。q≠1 时，Sₙ=a₁(1−qⁿ)/(1−q)。<br><br><b>4. 解题思路</b><br>先判断相邻项的差或比是否恒定，再选择对应公式。<br><br><b>常见错误：</b>把等差数列的公差和等比数列的公比混淆；求和时漏掉 n 或指数 n−1。`,problem:"数列 3、6、9、12…… 的第 5 项是多少？",hint:"每次增加 3，从第 4 项继续往后加一次。",answers:["15"],explain:"第 5 项 = 12 + 3 = 15。"},"集合与常用逻辑用语":{sub:"用集合语言描述对象与关系",body:`<b>1. 集合的含义</b><br>集合是一些确定对象组成的整体。对象叫元素，常用 ∈ 表示属于，∉ 表示不属于。<br><br><b>2. 常见数集</b><br>N 表示自然数集，Z 表示整数集，Q 表示有理数集，R 表示实数集。<br><br><b>3. 集合关系</b><br>A ⊆ B 表示 A 的每个元素都是 B 的元素；A = B 表示两集合互相包含。<br><br><b>4. 逻辑用语</b><br>“若 p，则 q”是条件命题。p 是 q 的充分条件，q 是 p 的必要条件。判断时要看能否推出，而不是凭语感。<br><br><b>易错点：</b>空集是任何集合的子集；元素与集合、集合与集合的符号不能混用。`,problem:"集合 A={1,2,3}，B={2,3,4}，A∩B 等于什么？",hint:"交集只保留同时属于 A 和 B 的元素。",answers:["{2,3}","2,3"],explain:"同时属于 A 和 B 的元素是 2、3，因此 A∩B={2,3}。"},
+"不等式":{sub:"掌握不等式性质与基本解法",body:`<b>1. 基本性质</b><br>不等式两边同时加（或减）同一个数，不改变方向；同时乘（或除）正数，方向不变；乘（或除）负数，方向改变。<br><br><b>2. 一元一次不等式</b><br>像 2x−3>5 这样的不等式，可以像解方程一样移项、化简，但乘除负数时必须变号。<br><br><b>3. 解集表示</b><br>可用数轴、区间或集合表示。严格不等号对应开端点，含等号对应闭端点。<br><br><b>易错点：</b>两边乘负数忘记改变不等号方向。`,problem:"解不等式 2x−3>5。",hint:"先两边同时加 3，再除以正数 2。",answers:["x>4"],explain:"2x−3>5 ⇒ 2x>8 ⇒ x>4。"},
+"幂函数":{sub:"认识 y=x^α 的基本性质",body:`<b>1. 定义</b><br>形如 y=x^α（α 为常数）的函数称为幂函数。常见例子有 y=x、y=x²、y=x³、y=√x、y=1/x。<br><br><b>2. 图像与性质</b><br>指数不同，定义域、值域、单调性和图像会不同。研究函数时先看定义域，再看奇偶性、单调性和特殊点。<br><br><b>3. 研究方法</b><br>列表、描点、观察图像，并用代数方法验证。<br><br><b>易错点：</b>不能把所有幂函数都当成在全体实数上有定义。`,problem:"函数 y=x² 的定义域是哪个集合？",hint:"任意实数都可以平方，看看有没有限制。",answers:["R","实数集","全体实数"],explain:"x² 对任意实数 x 都有意义，因此定义域为 R。"},
+"平面向量":{sub:"用有方向的量描述位移与运算",body:`<b>1. 向量</b><br>既有大小又有方向的量叫向量。向量可用有向线段表示。<br><br><b>2. 加法与数乘</b><br>向量加法遵循平行四边形法则或三角形法则；实数 λ 与向量 a 相乘会改变长度，λ 为负时方向相反。<br><br><b>3. 坐标运算</b><br>若 a=(x₁,y₁)，b=(x₂,y₂)，则 a+b=(x₁+x₂,y₁+y₂)。<br><br><b>4. 数量积</b><br>a·b=|a||b|cosθ，也可用坐标计算 x₁x₂+y₁y₂。<br><br><b>易错点：</b>向量相等要求方向和大小都相同。`,problem:"已知 a=(1,2)，b=(3,−1)，求 a+b。",hint:"对应坐标分别相加。",answers:["(4,1)","4,1"],explain:"a+b=(1+3,2+(−1))=(4,1)。"},
+"复数":{sub:"理解复数的代数形式与运算",body:`<b>1. 代数形式</b><br>复数 z=a+bi，其中 a、b 为实数，i²=−1。a 是实部，b 是虚部。<br><br><b>2. 相等条件</b><br>a+bi=c+di，当且仅当 a=c 且 b=d。<br><br><b>3. 加减乘</b><br>实部与实部、虚部与虚部分别合并；乘法按多项式展开，再用 i²=−1 化简。<br><br><b>易错点：</b>虚部是 b，不是 bi。`,problem:"计算 (2+i)+(3−2i)。",hint:"分别合并实部和虚部。",answers:["5−i","5-i"],explain:"实部 2+3=5，虚部 i−2i=−i，所以结果为 5−i。"},
+"立体几何":{sub:"从空间图形理解位置关系与度量",body:`<b>1. 基本对象</b><br>点、直线、平面是立体几何的基本对象。空间中常研究平行、垂直和夹角。<br><br><b>2. 线面关系</b><br>直线与平面可能相交、平行或直线在平面内。证明线面平行、垂直时要明确使用的判定定理及其条件。<br><br><b>3. 常见几何体</b><br>棱柱、棱锥、圆柱、圆锥、球等。计算体积和表面积前先识别底面、高和侧面。<br><br><b>易错点：</b>图形看起来垂直不等于已经完成证明。`,problem:"棱柱的体积公式是什么？",hint:"体积等于底面积乘以高。",answers:["底面积×高","sh","S h","Sh"],explain:"棱柱体积 V=Sh，其中 S 是底面积，h 是棱柱的高。"},
+"统计与概率":{sub:"用数据描述总体并刻画随机现象",body:`<b>1. 统计</b><br>通过抽样收集数据，用样本估计总体。常见数字特征包括平均数、中位数、众数、方差和标准差。<br><br><b>2. 概率</b><br>随机事件发生的可能性用概率刻画。古典概型中，基本事件有限且等可能时，P(A)=事件 A 包含的基本事件数/基本事件总数。<br><br><b>3. 独立与互斥</b><br>互斥事件不能同时发生；独立事件的发生互不影响。两者不是同一个概念。<br><br><b>易错点：</b>不能把“互斥”误认为“独立”。`,problem:"一个均匀骰子掷一次，点数为偶数的概率是多少？",hint:"偶数点数有 2、4、6，共几个有利结果？总结果有几个？",answers:["1/2","0.5"],explain:"有利结果 3 个，总结果 6 个，概率为 3/6=1/2。"},
+"导数及其应用":{sub:"用变化率研究函数的局部变化",body:`<b>1. 导数含义</b><br>导数描述函数在某点附近的瞬时变化率，也可理解为曲线切线斜率。<br><br><b>2. 基本公式</b><br>(xⁿ)'=nxⁿ⁻¹；常数的导数为 0；和的导数等于导数的和。<br><br><b>3. 单调性</b><br>在区间内若 f'(x)>0，函数递增；若 f'(x)<0，函数递减。使用前要确认函数在区间内可导，并正确分析导数符号。<br><br><b>易错点：</b>导数等于 0 的点不一定是极值点。`,problem:"函数 f(x)=x² 的导数 f'(x) 是什么？",hint:"使用 (xⁿ)'=nxⁿ⁻¹。",answers:["2x"],explain:"由幂函数求导公式，(x²)'=2x。"},
+"空间向量与立体几何":{sub:"用向量方法解决空间位置问题",body:`<b>1. 空间向量坐标</b><br>空间向量可表示为 (x,y,z)，向量加法、数乘和数量积都可按坐标进行。<br><br><b>2. 数量积</b><br>a·b=x₁x₂+y₁y₂+z₁z₂。若两个非零向量数量积为 0，则它们垂直。<br><br><b>3. 应用</b><br>可用方向向量研究线线角，用法向量研究线面角和平面关系。<br><br><b>易错点：</b>求线面角时要区分直线方向向量与平面法向量的夹角。`,problem:"向量 a=(1,0,2)，b=(2,1,−1)，求 a·b。",hint:"对应坐标相乘后求和。",answers:["0"],explain:"a·b=1×2+0×1+2×(−1)=2−2=0。"},
+"直线与圆":{sub:"用方程研究平面解析几何",body:`<b>1. 直线方程</b><br>斜截式 y=kx+b，其中 k 为斜率，b 为纵截距；点斜式 y−y₀=k(x−x₀)。<br><br><b>2. 圆的标准方程</b><br>(x−a)²+(y−b)²=r²，圆心为 (a,b)，半径为 r。<br><br><b>3. 位置关系</b><br>直线与圆的位置关系可通过圆心到直线的距离 d 与半径 r 比较。<br><br><b>易错点：</b>斜率不存在的直线不能写成 y=kx+b。`,problem:"圆 x²+y²=9 的圆心和半径分别是什么？",hint:"与 (x−a)²+(y−b)²=r² 对照。",answers:["(0,0),3","圆心(0,0)，半径3","0,0,3"],explain:"圆心为 (0,0)，半径 r=√9=3。"},
+"圆锥曲线":{sub:"从定义和方程研究椭圆、双曲线、抛物线",body:`<b>1. 三类曲线</b><br>椭圆：到两个定点距离之和为定值；双曲线：距离之差的绝对值为定值；抛物线：到定点与定直线距离相等。<br><br><b>2. 标准方程</b><br>椭圆常见形式 x²/a²+y²/b²=1；双曲线常见形式 x²/a²−y²/b²=1；抛物线常见形式 y²=2px（不同教材也常用 y²=4ax）。<br><br><b>3. 解题方法</b><br>先由焦点位置确定方程形式，再利用定义、几何关系和韦达定理。<br><br><b>易错点：</b>不同教材对抛物线参数的记号可能不同，必须看清定义。`,problem:"椭圆 x²/25+y²/9=1 的长半轴长是多少？",hint:"分母较大的 25 对应长半轴平方。",answers:["5"],explain:"a²=25，因此长半轴长 a=5。"},
+"计数原理与随机变量":{sub:"掌握计数方法与离散随机变量",body:`<b>1. 分类加法计数原理</b><br>完成一件事有几类不同方案，各类互斥，则总方案数为各类方案数之和。<br><br><b>2. 分步乘法计数原理</b><br>完成一件事需要连续几个步骤，各步方案数相乘得到总数。<br><br><b>3. 随机变量</b><br>随机变量把随机试验结果对应到数值。离散型随机变量的分布列列出每个取值及其概率，所有概率之和为 1。<br><br><b>易错点：</b>区分“分类完成”与“分步完成”。`,problem:"有 3 件上衣、2 条裤子，各选一件搭配，共有多少种搭配？",hint:"选上衣和选裤子是两个连续步骤。",answers:["6"],explain:"根据分步乘法计数原理，共 3×2=6 种搭配。"}
+};
+
+/* ===== V0.3：每个知识点扩展为 2 题，并加入逐级提示（第 1 题沿用 V0.2 原题） ===== */
+const extra={
+"函数的概念":{h:["写成 f(3) = 2×3 + 1，先算乘法，再算加法。"],p2:{q:"已知 f(x) = x² − 1，求 f(−2)。",answers:["3"],hints:["把 x = −2 代入，注意是 (−2)²。","(−2)² = 4，再减 1。"],explain:"f(−2) = (−2)² − 1 = 4 − 1 = 3。"}},
+"函数的单调性":{h:["任取 x₁ < x₂，算 (2x₂+1) − (2x₁+1) = 2(x₂−x₁)，它是正还是负？"],p2:{q:"函数 g(x) = −3x + 2 在实数范围内是单调递增还是单调递减？",answers:["递减","减","单调递减","递减函数"],hints:["看一次项系数 −3 是正还是负。","x 增大时，−3x + 2 是变大还是变小？"],explain:"因为 −3 < 0，x 增大时 −3x + 2 变小，所以 g(x) 单调递减。"}},
+"二次函数":{h:["a = 1 是正数还是负数？开口方向由它决定。"],p2:{q:"二次函数 y = x² − 4x + 3 的顶点横坐标是多少？",answers:["2","x=2"],hints:["顶点横坐标公式是 −b/(2a)。","这里 a = 1，b = −4。"],explain:"−b/(2a) = 4/2 = 2。也可配方：y = (x−2)² − 1，顶点横坐标为 2。"}},
+"指数与对数":{h:["2⁴ = 2×2×2×2，可以分两步：2×2 = 4，再 4×4。"],p2:{q:"计算 log₂ 16 的值。",answers:["4"],hints:["问自己：2 的多少次方等于 16？","2¹ = 2，2² = 4，2³ = 8，再往下呢？"],explain:"因为 2⁴ = 16，所以 log₂ 16 = 4。"}},
+"三角函数":{h:["30° 所对的直角边，是斜边的一半。"],p2:{q:"tan 45° 的值是多少？",answers:["1"],hints:["tan = 对边 ÷ 邻边。","45° 的直角三角形是等腰直角三角形，两条直角边的长度关系是什么？"],explain:"等腰直角三角形中对边与邻边相等，所以 tan 45° = 1。"}},
+"数列":{h:["第 4 项是 12，第 5 项比第 4 项多一个公差。"],p2:{q:"等差数列首项为 2，公差为 3，第 10 项是多少？",answers:["29"],hints:["用公式 aₙ = a₁ + (n−1)d。","n = 10，所以是 2 + 9×3。"],explain:"a₁₀ = 2 + 9×3 = 29。"}},"集合与常用逻辑用语":{h:["分别列出 A 和 B 中的元素，找重复出现的元素。"],p2:{q:"若 A={1,2}，B={1,2,3}，A 与 B 的关系是什么？",answers:["A是B的子集","A⊆B","子集"],hints:["检查 A 的每个元素是否都在 B 中。","1 和 2 都属于 B。"],explain:"A 中每个元素都属于 B，因此 A⊆B。"}},
+"不等式":{h:["先把 −3 移到右边，再除以 2。"],p2:{q:"解不等式 −2x<6。",answers:["x>-3","x>−3"],hints:["两边同时除以 −2。","除以负数时，不等号方向要改变。"],explain:"−2x<6，两边除以 −2 并改变方向，得 x>−3。"}},
+"幂函数":{h:["定义域要看表达式在什么 x 值下有意义。"],p2:{q:"函数 y=x³ 是奇函数还是偶函数？",answers:["奇函数","奇"],hints:["计算 f(−x)，看它与 f(x) 的关系。","(−x)³=−x³。"],explain:"f(−x)=−x³=−f(x)，所以是奇函数。"}},
+"平面向量":{h:["先写出数量积公式，再代入坐标。"],p2:{q:"向量 a=(2,1)，b=(1,−2)，求 a·b。",answers:["0"],hints:["计算 2×1+1×(−2)。","两个乘积相加后是多少？"],explain:"a·b=2×1+1×(−2)=0。"}},
+"复数":{h:["把 i² 看作 −1，再合并实部与虚部。"],p2:{q:"计算 (1+i)(1−i)。",answers:["2"],hints:["使用平方差公式。","(1+i)(1−i)=1−i²。"],explain:"1−i²=1−(−1)=2。"}},
+"立体几何":{h:["长方体体积等于长×宽×高。"],p2:{q:"底面积为 12，高为 5 的棱柱体积是多少？",answers:["60"],hints:["使用 V=Sh。","把 12 和 5 相乘。"],explain:"V=12×5=60。"}},
+"统计与概率":{h:["列出骰子所有可能点数，再筛选偶数。"],p2:{q:"连续抛一枚均匀硬币一次，正面朝上的概率是多少？",answers:["1/2","0.5"],hints:["正反面是两个等可能结果。","有利结果 1 个，总结果 2 个。"],explain:"概率为 1/2。"}},
+"导数及其应用":{h:["把 x 的指数乘到系数前面，指数减 1。"],p2:{q:"函数 f(x)=3x²−2x 的导数是什么？",answers:["6x−2","6x-2"],hints:["分别对 3x² 和 −2x 求导。","(3x²)'=6x，(−2x)'=−2。"],explain:"f'(x)=6x−2。"}},
+"空间向量与立体几何":{h:["三个坐标分别相乘，再求和。"],p2:{q:"向量 a=(1,2,0)，b=(2,−1,3)，求 a·b。",answers:["0"],hints:["计算 1×2+2×(−1)+0×3。","2−2+0 等于多少？"],explain:"a·b=2−2+0=0。"}},
+"直线与圆":{h:["圆心坐标是方程中括号对应的中心，半径是平方根。"],p2:{q:"直线 y=2x+1 的斜率是多少？",answers:["2"],hints:["与 y=kx+b 对照。","x 的系数就是 k。"],explain:"斜率 k=2。"}},
+"圆锥曲线":{h:["先看长半轴平方对应的分母。"],p2:{q:"椭圆 x²/16+y²/9=1 的短半轴长是多少？",answers:["3"],hints:["短半轴平方对应较小分母 9。","√9 等于多少？"],explain:"短半轴长为 √9=3。"}},
+"计数原理与随机变量":{h:["两步独立选择，使用乘法原理。"],p2:{q:"从 4 名学生中选 1 人担任组长，有多少种选法？",answers:["4"],hints:["每名学生对应一种选择。","一共有几名学生？"],explain:"共有 4 种选法。"}}
+};
+Object.keys(lessons).forEach(k=>{const l=lessons[k],e=extra[k];l.problems=[{q:l.problem,answers:l.answers,hints:[l.hint,...e.h],explain:l.explain},e.p2]});
+
+const API=(window.MATHMATE_API_BASE||"").replace(/\/$/,"");
+const STORAGE_KEY="mathmate_ai_progress_v02"; // 沿用 V0.2 的存储键，保留旧学习记录
+const names=Object.keys(lessons),tabs=["class","courses","photo","mistakes","progress"];
+let current=names[0],pi=0,tries=0,hintLv=0,lastAns="",chat=[],busy=false,aiOn=false,state=loadState();
+
+function freshState(){return{done:0,correct:0,mastered:[],mistakes:[],solved:{}}}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!s||typeof s!=="object")return freshState();return{done:Number(s.done)||0,correct:Number(s.correct)||0,mastered:Array.isArray(s.mastered)?s.mastered:[],mistakes:Array.isArray(s.mistakes)?s.mistakes:[],solved:s.solved&&typeof s.solved==="object"?s.solved:{}}}catch{return freshState()}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=()=>lessons[current].problems[pi];
+const fb=(cls,html)=>{$("feedback").innerHTML=`<div class="feedback ${cls}">${html}</div>`};
+
+/* 答案比较：全角转半角、去掉“x=”前缀，数值（小数/分数）按大小比较 */
+function norm(s){return String(s).toLowerCase().replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[−–—]/g,"-").replace(/½/g,"1/2").replace(/[\s。！!，,]/g,"").replace(/^.*=/,"")}
+function num(s){return /^-?\d+(\.\d+)?(\/\d+)?$/.test(s)?(s.includes("/")?s.split("/").reduce((a,b)=>a/b):parseFloat(s)):NaN}
+function same(a,b){const x=norm(a),y=norm(b),n=num(x),m=num(y);return x===y||(!isNaN(n)&&!isNaN(m)&&Math.abs(n-m)<1e-9)}
+
+function lessonStat(n){const l=lessons[n];return{c:l.problems.filter((_,i)=>state.solved[n+"#"+i]).length,t:l.problems.length,m:state.mastered.includes(n)}}
+function renderSide(){
+  $("courseList").innerHTML=names.map(n=>`<button class="course" data-name="${n}" type="button">${n}${lessonStat(n).m?" ✓":""}</button>`).join("");
+  document.querySelectorAll(".course").forEach(b=>{b.onclick=()=>choose(b.dataset.name);b.classList.toggle("active",b.dataset.name===current)});
+}
+function renderLesson(){
+  const l=lessons[current];
+  $("lessonTitle").textContent=current;$("lessonSubtitle").textContent=l.sub;$("lessonBody").innerHTML=l.body;
+  renderProblem();renderSide();
+}
+function renderProblem(){
+  tries=0;hintLv=0;lastAns="";
+  $("pTitle").textContent=`老师带你做题（第 ${pi+1} / ${lessons[current].problems.length} 题）`;
+  $("problem").textContent=P().q;$("answer").value="";$("feedback").innerHTML="";
+}
+function choose(name,i){if(name!==current){chat=[];renderChat();$("askText").value=""}current=name;pi=i||0;renderLesson();showTab("class");window.scrollTo(0,0)}
+function showTab(tab){
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  tabs.forEach(t=>$(t+"View").classList.toggle("hidden",t!==tab)); // V0.2 此处比较写错，切换标签会让所有页面消失
+  if(tab==="progress")updateProgress();if(tab==="courses")renderCourses();if(tab==="mistakes")renderMistakes();
+}
+function renderCourses(){
+  $("courseGrid").innerHTML=names.map(n=>{const s=lessonStat(n);return`<div class="coursebox" data-name="${n}" tabindex="0" role="button"><strong>${n}${s.m?" ✓":""}</strong><span class="small">${lessons[n].sub}</span><div class="meter"><span style="width:${s.m?100:s.c/s.t*100}%"></span></div><span class="small">${s.m?"已掌握":`练习 ${s.c}/${s.t}`}</span></div>`}).join("");
+  document.querySelectorAll(".coursebox").forEach(b=>{b.onclick=()=>choose(b.dataset.name);b.onkeydown=e=>{if(e.key==="Enter")choose(b.dataset.name)}});
+}
+function updateProgress(){
+  $("doneCount").textContent=state.done;$("correctCount").textContent=state.correct;$("masteredCount").textContent=state.mastered.length;
+  $("openCount").textContent=state.mistakes.filter(m=>!m.resolved).length;
+  $("progressBar").style.width=Math.min(100,state.mastered.length/names.length*100)+"%";
+  $("progressText").textContent=`已完成 ${state.done} 次练习，答对 ${state.correct} 次，掌握 ${state.mastered.length}/${names.length} 个知识点。`;
+}
+function mIndex(m){const i=lessons[m.lesson]?lessons[m.lesson].problems.findIndex(p=>p.q===m.problem):-1;return i<0?0:i}
+function renderMistakes(){
+  const only=$("onlyOpen").checked,list=state.mistakes.map((m,i)=>({m,i})).filter(x=>!only||!x.m.resolved).reverse();
+  $("mistakeBook").innerHTML=list.length?list.map(({m,i})=>`<div class="mistake"><strong>${esc(m.lesson)}${m.resolved?'<span class="tag">已解决</span>':""}</strong><p>${esc(m.problem)}</p><p class="small">你的回答：${esc(m.answer)} · ${esc(m.date)}</p>${lessons[m.lesson]?`<button class="btn secondary redo" data-i="${i}" type="button">重做</button>`:""}<button class="btn ghost del" data-i="${i}" type="button">删除</button></div>`).join(""):`<p class="small">${only?"没有未解决的错题，继续保持！":"错题本是空的。答错的题目会记录在这里。"}</p>`;
+  document.querySelectorAll(".redo").forEach(b=>b.onclick=()=>{const m=state.mistakes[+b.dataset.i];if(m)choose(m.lesson,mIndex(m))});
+  document.querySelectorAll(".del").forEach(b=>b.onclick=()=>{state.mistakes.splice(+b.dataset.i,1);saveState();renderMistakes();updateProgress()});
+}
+function grade(){
+  const raw=$("answer").value.trim(),p=P();
+  if(!raw){fb("retry","先写下你的答案或思路，老师才能了解你卡在哪里。");return}
+  state.done++;tries++;lastAns=raw;
+  if(p.answers.some(a=>same(a,raw))){
+    state.correct++;state.solved[current+"#"+pi]=true;
+    state.mistakes.forEach(m=>{if(m.lesson===current&&m.problem===p.q)m.resolved=true});
+    if(lessons[current].problems.every((_,i)=>state.solved[current+"#"+i])&&!state.mastered.includes(current))state.mastered.push(current);
+    fb("good",`<b>✓ 这次答对了！</b><br>${p.explain}<br><br>接下来试着用自己的话解释一下：为什么这样做？可以在下面和老师聊聊。`);
+  }else{
+    state.mistakes.push({lesson:current,problem:p.q,answer:raw,date:new Date().toLocaleString("zh-CN"),resolved:false});
+    if(state.mistakes.length>50)state.mistakes=state.mistakes.slice(-50);
+    fb("retry",`<b>我们再检查一步。</b><br>你的答案是：${esc(raw)}<br>先别急着看答案：点“给我提示”，或把你的计算过程写出来。${tries>=3?'<br><br><button class="btn ghost" type="button" onclick="showExp()">我想看解析</button>':""}`);
+  }
+  saveState();updateProgress();renderSide();
+}
+function showExp(){fb("retry",`<b>解析：</b>${P().explain}`)}
+function hint(){const hs=P().hints;if(hintLv<hs.length){fb("retry",`<b>提示 ${hintLv+1}/${hs.length}：</b>${hs[hintLv]}`);hintLv++}else fb("retry","提示用完啦。可以在下面向老师提问，让老师带你一步步想。")}
+
+/* ===== AI 老师：只调用自有后端 /api/tutor，浏览器里没有任何密钥 ===== */
+function renderChat(){$("chat").innerHTML=chat.map(m=>`<div class="msg ${m.role==="user"?"u":m.role==="assistant"?"a":"s"}">${esc(m.content).replace(/\n/g,"<br>")}</div>`).join("")}
+async function checkAI(){
+  try{const r=await fetch(API+"/api/health",{cache:"no-store"});aiOn=!!(await r.json()).ai}catch{aiOn=false}
+  $("aiStatus").textContent=aiOn?"● AI 老师在线":"○ AI 未连接（离线）";
+}
+async function ask(){
+  const q=$("askText").value.trim();if(!q||busy)return;
+  chat.push({role:"user",content:q});$("askText").value="";renderChat();
+  if(!aiOn)await checkAI();
+  if(!aiOn){chat.push({role:"s",content:"AI 老师当前未连接，没法回答这个问题。请通过后端服务打开本页面，并在服务器上配置好 AI 服务（见 server.js 顶部说明）。"});renderChat();return}
+  busy=true;$("askBtn").disabled=true;
+  const wait={role:"s",content:"老师正在思考…"};chat.push(wait);renderChat();
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),35000);let out;
+  try{
+    const p=P(),r=await fetch(API+"/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({lesson:current,problem:p.q,reference:p.explain,lastAnswer:lastAns,tries,hintsUsed:hintLv,messages:chat.filter(m=>m.role==="user"||m.role==="assistant").slice(-10)})});
+    const d=await r.json().catch(()=>({}));
+    out=r.ok&&d.reply?{role:"assistant",content:d.reply}:{role:"s",content:d.error||`老师暂时没有回应（错误 ${r.status}），请稍后再试。`};
+  }catch{out={role:"s",content:"网络连接失败或超时，请稍后重试。"}}
+  clearTimeout(tm);chat=chat.filter(m=>m!==wait);chat.push(out);busy=false;$("askBtn").disabled=false;renderChat();
+}
+/* ===== V0.4 拍照识题：图片只在内存中处理，不写入 localStorage ===== */
+let photoDataUrl="";
+$("photoFile").addEventListener("change",()=>{
+  const f=$("photoFile").files&&$("photoFile").files[0];
+  $("photoStatus").textContent="";$("recognizedText").value="";photoDataUrl="";
+  if(!f){$("photoPreview").classList.add("hidden");return}
+  if(!["image/jpeg","image/png","image/webp"].includes(f.type)){ $("photoStatus").textContent="图片格式不支持，请选择 JPG、PNG 或 WEBP。";$("photoFile").value="";return}
+  if(f.size>5*1024*1024){$("photoStatus").textContent="图片超过 5MB，请压缩后重新上传。";$("photoFile").value="";return}
+  const reader=new FileReader();
+  reader.onload=()=>{photoDataUrl=String(reader.result||"");$("photoPreview").src=photoDataUrl;$("photoPreview").classList.remove("hidden");$("photoStatus").textContent="图片已准备好，可以开始识别。"};
+  reader.onerror=()=>{$("photoStatus").textContent="读取图片失败，请重新选择。"};
+  reader.readAsDataURL(f);
+});
+$("clearImage").onclick=()=>{$("photoFile").value="";$("photoPreview").removeAttribute("src");$("photoPreview").classList.add("hidden");$("recognizedText").value="";$("photoStatus").textContent="已清除图片。";photoDataUrl="";};
+$("recognizeImage").onclick=async()=>{
+  if(!photoDataUrl){$("photoStatus").textContent="请先拍照或选择一张题目图片。";return}
+  const btn=$("recognizeImage");btn.disabled=true;$("photoStatus").textContent="AI 正在识别题目，请稍候…";
+  try{
+    const r=await fetch(API+"/api/solve-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:photoDataUrl})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||`识别失败（${r.status}）`);
+    $("recognizedText").value=d.recognizedText||"";
+    $("photoStatus").textContent="识别完成。请检查题目、数字、正负号和公式后再提交。";
+  }catch(e){$("photoStatus").textContent=e.message||"识别失败，请稍后重试。"}
+  finally{btn.disabled=false}
+};
+$("askRecognized").onclick=()=>{const q=$("recognizedText").value.trim();if(!q){$("photoStatus").textContent="请先识别或手动填写题目。";return}showTab("class");$("askText").value="请像高中数学老师一样，先确认题意，再循序渐进地引导我解这道题。不要一开始直接给最终答案。\\n\\n题目：\\n"+q;ask();};
+
+function resetProgress(){
+  if(!confirm("确定清空这台设备上的 MathMate AI 学习记录吗？此操作无法撤销。"))return;
+  state=freshState();saveState();updateProgress();renderSide();renderCourses();renderMistakes();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("submit").onclick=grade;
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)grade()}); // 输入法选词时的回车不再误提交
+$("hint").onclick=hint;
+$("nextP").onclick=()=>{pi=(pi+1)%lessons[current].problems.length;renderProblem()};
+$("askBtn").onclick=ask;
+$("askText").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!e.isComposing)ask()});
+$("onlyOpen").onchange=renderMistakes;$("resetProgress").onclick=resetProgress;
+renderLesson();updateProgress();renderChat();checkAI();
+</script>
+</body></html>

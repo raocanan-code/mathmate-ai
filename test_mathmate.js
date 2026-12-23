@@ -6,7 +6,7 @@ const ok = (c, name) => { c ? pass++ : fail++; console.log((c ? "✓ " : "✗ ")
 
 /* ---------- 前端逻辑（用最小 DOM 桩在 vm 里运行真实页面脚本） ---------- */
 function frontend(seed) {
-  const html = fs.readFileSync(path.join(__dirname, "mathmate_ai_v0_3.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "mathmate_ai_v0_4.html"), "utf8");
   const code = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const els = {}, store = seed || {};
   const el = id => els[id] ||= { id, value: "", textContent: "", innerHTML: "", checked: true, disabled: false, style: {}, dataset: {}, classList: { toggle(c, f) { this.hidden = c === "hidden" ? f : this.hidden; }, hidden: false }, addEventListener() {} };
@@ -18,7 +18,10 @@ function frontend(seed) {
 const F = frontend();
 ok(F.run('same("1/2","0.5")&&same("０．５","1/2")&&same("f(3)=7","7")&&same("x = 2","2")'), "答案比较：分数/小数/全角/前缀等价");
 ok(F.run('!same("递增","递减")&&!same("8","7")'), "答案比较：不同答案不会误判");
-ok(F.run('names.length===6&&names.every(n=>lessons[n].problems.length===2&&lessons[n].problems.every(p=>p.q&&p.answers.length&&p.hints.length>=2&&p.explain))'), "6 个知识点 × 2 题，均含提示与解析");
+ok(F.run('names.length===18&&names.every(n=>lessons[n].problems.length===2&&lessons[n].problems.every(p=>p.q&&p.answers.length&&p.hints.length>=2&&p.explain))'), "18 个知识点 × 2 题，均含提示与解析");
+ok(F.run('tabs.includes("photo")&&$("photoFile")&&$("recognizeImage")&&$("recognizedText")'), "拍照识题页面包含上传、识别和校对控件");
+F.run('showTab("photo")');
+ok(F.el("photoView").classList.hidden === false, "主导航可切换到拍照识题页面");
 F.el("answer").value = "8"; F.run("grade()");
 ok(F.run("state.mistakes.length===1&&state.done===1&&state.correct===0"), "答错：计入错题本，不公布答案");
 ok(!F.el("feedback").innerHTML.includes("2 × 3 + 1 = 7"), "答错反馈不含标准解析");
@@ -45,20 +48,36 @@ ok(!G.el("mistakeBook").innerHTML.includes("<img"), "用户输入被转义（防
   const up = http.createServer((q, s) => { let b = ""; q.on("data", d => b += d); q.on("end", () => { upstreamBody = { auth: q.headers.authorization, body: JSON.parse(b) }; s.setHeader("Content-Type", "application/json"); s.end(JSON.stringify({ choices: [{ message: { content: "先想想：x = 3 代入后，第一步算什么？" } }] })); }); }).listen(4010);
   const start = env => new Promise(r => { const p = spawn("node", ["server.js"], { cwd: __dirname, env: { ...process.env, ...env } }); p.stdout.on("data", () => r(p)); });
   const post = (port, body) => fetch(`http://127.0.0.1:${port}/api/tutor`, { method: "POST", headers: { "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) });
+  const postImage = (port, body) => fetch(`http://127.0.0.1:${port}/api/solve-image`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const good = { lesson: "函数的概念", problem: "f(3)?", reference: "7", lastAnswer: "6", tries: 1, hintsUsed: 0, messages: [{ role: "user", content: "我不会" }] };
 
   const s1 = await start({ PORT: "4011", LLM_API_KEY: "", LLM_BASE_URL: "", LLM_MODEL: "" });
-  ok((await (await fetch("http://127.0.0.1:4011/api/health")).json()).ai === false, "未配置密钥：health 报告 ai=false");
+  const h0 = await (await fetch("http://127.0.0.1:4011/api/health")).json();
+  ok(h0.ai === false && h0.visionConfigured === false && h0.visionModel === null, "未配置密钥：health 报告 AI/视觉状态");
   ok((await post(4011, good)).status === 503, "未配置密钥：/api/tutor 返回 503，不假装回答");
+  ok((await postImage(4011, { image: "data:image/jpeg;base64,/9j/2Q==" })).status === 503, "未配置密钥：拍照识题返回 503");
   ok((await (await fetch("http://127.0.0.1:4011/")).text()).includes("MathMate AI"), "同源提供前端页面");
   s1.kill();
 
-  const s2 = await start({ PORT: "4012", LLM_API_KEY: "sk-test-secret", LLM_BASE_URL: "http://127.0.0.1:4010", LLM_MODEL: "m", RATE_PER_MIN: "3" });
+  const sNoVision = await start({ PORT: "4013", LLM_API_KEY: "sk-test-secret", LLM_BASE_URL: "http://127.0.0.1:4010", LLM_MODEL: "m" });
+  const hv = await (await fetch("http://127.0.0.1:4013/api/health")).json();
+  ok(hv.ai === true && hv.visionConfigured === false && hv.visionModel === null, "未明确配置视觉模型：health 不自动启用可能计费模型");
+  ok((await postImage(4013, { image: "data:image/jpeg;base64,/9j/2Q==" })).status === 503, "未明确配置视觉模型：拍照接口安全拒绝调用");
+  sNoVision.kill();
+
+  const s2 = await start({ PORT: "4012", LLM_API_KEY: "sk-test-secret", LLM_BASE_URL: "http://127.0.0.1:4010", LLM_MODEL: "m", GROQ_VISION_MODEL: "qwen/qwen3.8-27b", RATE_PER_MIN: "4" });
   const r = await post(4012, good), d = await r.json();
   ok(r.status === 200 && d.reply.includes("先想想"), "配置后：返回上游模型的真实回复");
   ok(upstreamBody.auth === "Bearer sk-test-secret" && upstreamBody.body.messages[0].role === "system" && upstreamBody.body.messages[0].content.includes("不直接公布"), "密钥仅在服务端附加；系统提示包含引导式教学规则");
   ok(!JSON.stringify(d).includes("sk-test-secret") && !(await (await fetch("http://127.0.0.1:4012/")).text()).includes("sk-test"), "响应与页面中不含密钥");
   ok((await post(4012, "不是json")).status === 400, "非法 JSON → 400");
+  const imageBad = await postImage(4012, { image: "data:image/svg+xml;base64,PHN2Zz4=" });
+  ok(imageBad.status === 400, "拍照识题：拒绝不支持的图片 MIME 类型");
+  const spoof = await postImage(4012, { image: "data:image/jpeg;base64,SGVsbG8=" });
+  ok(spoof.status === 400, "拍照识题：校验图片文件签名，拒绝伪造 MIME 类型");
+  const imageOk = await postImage(4012, { image: "data:image/jpeg;base64,/9j/2Q==" });
+  ok(imageOk.status === 200 && (await imageOk.json()).recognizedText.includes("先想想"), "拍照识题：图片转发视觉模型并返回识别文本");
+  ok(upstreamBody.body.model === "qwen/qwen3.8-27b" && Array.isArray(upstreamBody.body.messages[0].content) && upstreamBody.body.messages[0].content[1].type === "image_url", "拍照识题：调用视觉模型并传入 base64 图片");
   ok((await post(4012, { ...good, messages: [] })).status === 400, "没有用户问题 → 400");
   ok((await post(4012, { ...good, messages: [{ role: "user", content: "x".repeat(20000) }] })).status === 413, "超大请求 → 413");
   await post(4012, good); await post(4012, good);
