@@ -3,224 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f7f8fc">
+<meta name="theme-color" content="#fafafa">
 <title>MathMate AI · 高中数学私人教师</title>
 <style>
-:root{--bg:#f7f8fc;--ink:#1a2033;--muted:#6b7280;--line:#e7e9f2;--brand:#5b5bd6;--brand-dark:#4747b8;--brand-soft:#eef0fe;--card:#fff;--green:#12805c;--green-soft:#e7f6f0;--amber:#9a6206;--amber-soft:#fdf3e0;--red:#c0453e;--radius:16px;--shadow:0 1px 2px rgba(26,32,51,.04),0 8px 24px rgba(26,32,51,.05)}
+:root{--bg:#fafafa;--surface:#fff;--ink:#17171c;--ink2:#3f3f46;--muted:#8a8a93;--line:#e8e8ec;--brand:#4f46e5;--brand-dark:#4338ca;--brand-soft:#eef2ff;--green:#0f7a55;--green-soft:#e8f5ef;--amber:#92600a;--amber-soft:#fbf3e2;--radius:14px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.shell{max-width:1080px;margin:0 auto;padding:0 20px 40px}
-/* 顶栏 */
-.topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700}
-.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav button{border:0;background:transparent;color:#4b5568;padding:10px 14px;min-height:44px;border-radius:10px;font-weight:600;font-size:14px}
-.nav button:hover{background:#eceef7}
-.nav button.active{background:var(--brand-soft);color:var(--brand-dark)}
-/* 首页 */
-.hero{padding:36px 4px 8px}
-.hero .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--brand);font-weight:700}
-.hero h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
-.hero p{color:var(--muted);margin:0;max-width:560px}
-.homegrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:24px}
-.hcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
-.hcard h3{margin:0 0 6px;font-size:15px}
-.hcard .sub{color:var(--muted);font-size:13px}
-.span7{grid-column:span 7}.span5{grid-column:span 5}.span4{grid-column:span 4}.span12{grid-column:span 12}
-.continue-name{font-size:20px;font-weight:700;margin:4px 0}
-.goalnum{font-size:30px;font-weight:750;line-height:1.1}
-.meter{height:8px;background:#eceef6;border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.meter span{display:block;height:100%;background:var(--brand);width:0;border-radius:99px;transition:width .3s}
-.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.quick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:44px;box-shadow:var(--shadow);color:var(--ink)}
-.quick:hover{border-color:#c9ccf5}
-.quick .qi{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:18px}
-.quick b{font-size:14px}.quick span{font-size:12px;color:var(--muted)}
-.recentitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.recentitem:first-of-type{border-top:0}
-.pill{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;height:fit-content}
-.pill.ok{background:var(--green-soft);color:var(--green)}.pill.no{background:var(--amber-soft);color:var(--amber)}
-/* 通用卡片与按钮 */
-.maincard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:22px;box-shadow:var(--shadow);min-height:400px}
-.maincard h2{font-size:22px;margin:4px 0 8px;letter-spacing:-.01em}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;height:max-content;box-shadow:var(--shadow)}
-.panel h3{font-size:13px;color:var(--muted);margin:2px 4px 10px;letter-spacing:.06em}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:22px;align-items:start}
-.layout .maincard{margin-top:0}
-.course{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;min-height:44px;border-radius:10px;color:#3f475c;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.course:hover{background:#f1f2f9}.course.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+.hidden{display:none!important}
+img{max-width:100%}
+/* ===== 应用框架：左侧固定导航 + 右侧独立视图 ===== */
+.app{display:flex;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 18px 20px;z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 26px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700;flex:none}
+.brand b{font-size:16px;letter-spacing:-.01em;display:block;line-height:1.25}
+.brand small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--ink2);padding:11px 12px;min-height:44px;border-radius:10px;font-weight:550;font-size:14.5px;text-align:left;width:100%}
+.nav button .ni{width:20px;text-align:center;font-size:15px;color:var(--muted);flex:none}
+.nav button:hover{background:#f4f4f6}
+.nav button.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:650}
+.nav button.active .ni{color:var(--brand)}
+.nav-label{font-size:11px;letter-spacing:.1em;color:var(--muted);padding:20px 12px 7px;font-weight:600}
+.side-foot{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.main{flex:1;min-width:0;margin-left:248px}
+.shell{max-width:1060px;margin:0 auto;padding:44px 40px 64px}
+.mobilebar{display:none}
+.bottomnav{display:none}
+/* ===== 通用排版 ===== */
+.pagehead{margin-bottom:30px}
+.pagehead .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+.pagehead h2{font-size:30px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
+.pagehead p{color:var(--muted);margin:0;max-width:640px;font-size:14.5px}
+.sectiontitle{font-size:15px;font-weight:700;margin:34px 0 14px;letter-spacing:-.01em}
 .small{font-size:13px;color:var(--muted);line-height:1.65}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tag{font-size:11px;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
-.lesson{background:#fafbfe;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;line-height:1.9;font-size:15px}
-.formula{font-family:Georgia,"Times New Roman",serif;font-size:22px;text-align:center;background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0;overflow-x:auto}
-.sectiontitle{font-size:15px;font-weight:700;margin:24px 0 10px}
-.question{font-size:17px;line-height:1.75;font-weight:600}
-.inputrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.inputrow input,.ask textarea,.photoPanel textarea{font-size:16px;min-width:0;flex:1;border:1px solid #d8dbe8;border-radius:12px;padding:12px 14px;outline:none;background:#fff;color:var(--ink)}
-.inputrow input:focus,.ask textarea:focus,.photoPanel textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.btn{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.btn:hover{background:var(--brand-dark)}.btn:disabled{opacity:.55;cursor:default}
-.btn.secondary{background:var(--brand-soft);color:var(--brand-dark)}.btn.secondary:hover{background:#e2e5fd}
-.btn.ghost{background:#f1f2f8;color:#454e66}.btn.ghost:hover{background:#e7e9f3}
+.meter{height:6px;background:#ececf0;border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.meter span{display:block;height:100%;background:var(--brand);width:0;border-radius:99px;transition:width .3s}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:11px;padding:12px 20px;min-height:44px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#26262e}.btn:disabled{opacity:.5;cursor:default}
+.btn.secondary{background:var(--brand);color:#fff}.btn.secondary:hover{background:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line)}.btn.ghost:hover{background:#f4f4f6}
 label.btn{cursor:pointer}
 .feedback{padding:14px 16px;border-radius:12px;margin-top:14px;line-height:1.7;font-size:14px}
-.good{background:var(--green-soft);color:#0d5c40}.retry{background:var(--amber-soft);color:#7a4d05}
-.hidden{display:none!important}
-.coursegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
-.coursebox{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;background:#fff;min-width:0}
-.coursebox:hover{border-color:#c9ccf5;box-shadow:var(--shadow)}
-.coursebox strong{display:block;margin-bottom:4px;font-size:15px}
-.coursebox .meter{margin:12px 0 6px}
-.metricgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:20px 0}
-.metric{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fafbfe}
-.metric b{font-size:28px;display:block;line-height:1.2}
-.foot{text-align:center;color:#9aa1b5;font-size:12px;padding:28px 0 8px}
-.mistake{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
-.mistake strong{font-size:15px}.mistake p{margin:6px 0}
-.mistake .btn{margin:8px 8px 0 0}.mistake .tag{margin-left:8px}
-.notice{background:var(--amber-soft);border:1px solid #f0dfba;color:#7a5a14;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.65;margin-top:16px}
-/* AI 老师聊天 */
-.ask{margin-top:28px;border-top:1px solid var(--line);padding-top:6px}
-.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:40px}
-.msg{max-width:85%;padding:12px 15px;border-radius:16px;line-height:1.75;font-size:14.5px;word-break:break-word}
+.good{background:var(--green-soft);color:#0b5c40}.retry{background:var(--amber-soft);color:#75500a}
+.notice{background:transparent;border:1px solid var(--line);color:var(--ink2);padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.65;margin-top:18px}
+.foot{color:#b0b0b8;font-size:12px;padding:44px 0 4px}
+/* ===== 首页 ===== */
+.hero{padding:14px 0 6px}
+.hero .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+.hero h1{font-size:clamp(30px,4.6vw,44px);line-height:1.2;margin:12px 0 10px;letter-spacing:-.025em;font-weight:750}
+.hero p{color:var(--muted);margin:0;max-width:540px;font-size:15.5px}
+.continue-card{margin-top:34px;background:var(--ink);color:#fff;border-radius:20px;padding:30px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.continue-card .cc-main{flex:1;min-width:240px}
+.continue-card h3{margin:0;font-size:12px;letter-spacing:.12em;color:#a5b4fc;font-weight:700}
+.continue-name{font-size:26px;font-weight:750;letter-spacing:-.01em;margin:8px 0 4px}
+.continue-card .sub{color:#c9c9d1;font-size:13.5px;margin:0}
+.continue-card .meter{background:#33333c;max-width:420px}
+.continue-card .meter span{background:#818cf8}
+.continue-card .btn{background:#fff;color:var(--ink);padding:13px 24px}
+.continue-card .btn:hover{background:var(--brand-soft)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.statcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.statcard h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600}
+.statcard .sub{color:var(--muted);font-size:13px}
+.goalnum{font-size:34px;font-weight:750;line-height:1.1;letter-spacing:-.02em}
+.ai-entry{margin-top:16px;width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:var(--brand-soft);border:1px solid #dfe3fd;border-radius:16px;padding:22px;color:var(--ink);min-height:44px}
+.ai-entry:hover{border-color:#c3c9fb}
+.ai-entry .qi{width:44px;height:44px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
+.ai-entry b{font-size:16px;display:block}
+.ai-entry span{font-size:13px;color:var(--ink2)}
+.ai-entry .go{margin-left:auto;color:var(--brand);font-weight:700;flex:none}
+.homelinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.homelinks button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:10px 18px;min-height:44px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.homelinks button:hover{border-color:#c9c9d1;color:var(--ink)}
+.recentitem{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.recentitem:first-of-type{border-top:0}
+.pill{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;height:fit-content}
+.pill.ok{background:var(--green-soft);color:var(--green)}.pill.no{background:var(--amber-soft);color:var(--amber)}
+/* ===== AI 老师 / 课堂 ===== */
+.classgrid{display:grid;grid-template-columns:216px minmax(0,1fr);gap:36px;align-items:start}
+.panel h3{font-size:12px;color:var(--muted);margin:4px 10px 10px;letter-spacing:.1em;font-weight:600}
+.course{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--ink2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course:hover{background:#f4f4f6}.course.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:650}
+.lessonwrap{max-width:760px;margin:0 auto;width:100%}
+.lessonwrap h2{font-size:28px;letter-spacing:-.02em;margin:6px 0 4px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:20px 0;line-height:1.95;font-size:15px}
+.formula{font-family:Georgia,"Times New Roman",serif;font-size:22px;text-align:center;background:var(--bg);border-radius:12px;padding:16px;margin:14px 0;overflow-x:auto}
+.question{font-size:17px;line-height:1.75;font-weight:600}
+.inputrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.inputrow input,.ask textarea,.photoPanel textarea{font-size:16px;min-width:0;flex:1;border:1px solid #dcdce2;border-radius:12px;padding:12px 14px;outline:none;background:#fff;color:var(--ink)}
+.inputrow input:focus,.ask textarea:focus,.photoPanel textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.ask{margin-top:40px}
+.chat{display:flex;flex-direction:column;gap:12px;margin:18px 0;min-height:40px}
+.msg{max-width:82%;padding:13px 17px;border-radius:18px;line-height:1.8;font-size:14.5px;word-break:break-word}
 .msg.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
-.msg.a{align-self:flex-start;background:#f1f2f9;border-bottom-left-radius:6px}
-.msg.s{align-self:center;background:var(--amber-soft);color:#7a5a14;font-size:12.5px;border-radius:10px}
-.askbar{position:sticky;bottom:14px;display:flex;gap:10px;align-items:flex-end;background:rgba(255,255,255,.96);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:5}
-.askbar textarea{flex:1;min-height:46px;max-height:130px;resize:vertical;border:0!important;box-shadow:none!important;padding:10px 6px}
-.askbar .btn{flex:none}
-/* 知识库折叠 */
-details.chapter{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff;overflow:hidden}
-details.chapter summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.msg.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.s{align-self:center;background:transparent;color:var(--muted);font-size:12.5px}
+.askbar{position:sticky;bottom:18px;display:flex;gap:10px;align-items:flex-end;background:rgba(255,255,255,.97);padding:10px;border:1px solid #dcdce2;border-radius:18px;box-shadow:0 10px 32px rgba(23,23,28,.09);z-index:5}
+.askbar textarea{flex:1;min-height:46px;max-height:130px;resize:vertical;border:0!important;box-shadow:none!important;padding:11px 8px}
+.askbar .btn{flex:none;background:var(--brand)}.askbar .btn:hover{background:var(--brand-dark)}
+/* ===== 课程中心 ===== */
+.coursegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.coursebox{border:1px solid var(--line);border-radius:16px;padding:24px;cursor:pointer;background:var(--surface);min-width:0;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.coursebox:hover{border-color:#c3c9fb;transform:translateY(-2px)}
+.coursebox .chapno{font-size:11.5px;letter-spacing:.1em;color:var(--brand);font-weight:700}
+.coursebox strong{display:block;margin:7px 0 6px;font-size:17px;letter-spacing:-.01em}
+.coursebox .chapintro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.coursebox .enter{margin-top:14px;color:var(--brand);font-weight:650;font-size:13.5px}
+/* ===== 知识库 / 错题 / 档案 ===== */
+details.chapter{border-bottom:1px solid var(--line);background:transparent}
+details.chapter summary{cursor:pointer;padding:19px 4px;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
 details.chapter summary::-webkit-details-marker{display:none}
 details.chapter summary .chev{color:var(--muted);transition:transform .2s;flex:none}
 details.chapter[open] summary .chev{transform:rotate(90deg)}
-.chapter-body{padding:0 18px 14px}
-.pointrow{border-top:1px solid var(--line);padding:14px 0}
-.pointrow b{font-size:14.5px}
-#practicePanel{margin-top:18px;border:1px solid #d5d8f8;background:#fbfbff;border-radius:16px;padding:20px}
-/* 拍照 */
-.photoPanel{border:1.5px dashed #c9ccf5;background:#fbfbff;border-radius:16px;padding:22px;margin:16px 0}
-.photoPanel input[type=file]{display:block;margin:12px 0;max-width:100%;font-size:14px;min-height:44px}
-.photoPreview{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto;border-radius:12px;border:1px solid var(--line);background:#fff}
-.photoPanel textarea{display:block;width:100%;min-height:120px;margin:10px 0 14px;resize:vertical}
-/* 平板 */
-@media(max-width:900px){.layout{grid-template-columns:190px 1fr}.quickgrid{grid-template-columns:repeat(2,1fr)}}
-/* 手机 */
+.chapter-body{padding:2px 4px 16px}
+.pointrow{border-top:1px solid var(--line);padding:16px 0}
+.pointrow b{font-size:15px}
+#practicePanel{margin-top:22px;border:1px solid #dfe3fd;background:var(--surface);border-radius:16px;padding:26px}
+.mistake{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;background:var(--surface)}
+.mistake strong{font-size:15px}.mistake p{margin:6px 0}
+.mistake .btn{margin:10px 8px 0 0}.mistake .tag{margin-left:8px}
+.metricgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:6px 0 8px}
+.metric{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--surface)}
+.metric b{font-size:32px;display:block;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
+/* ===== 拍照 ===== */
+.photoPanel{border:1.5px dashed #c3c9fb;background:var(--surface);border-radius:18px;padding:30px;margin:8px 0}
+.photoPanel input[type=file]{display:block;margin:14px 0;max-width:100%;font-size:14px;min-height:44px}
+.photoPreview{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:16px auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.photoPanel textarea{display:block;width:100%;min-height:120px;margin:10px 0 16px;resize:vertical}
+/* ===== 平板 ===== */
+@media(max-width:1020px){.sidebar{width:210px}.main{margin-left:210px}.shell{padding:36px 28px 56px}.classgrid{grid-template-columns:1fr;gap:18px}.panel .notice{display:none}.panel .coursewrap{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.course{width:auto;flex:none;background:var(--surface);border:1px solid var(--line)}}
+/* ===== 手机：简洁顶栏 + 底部导航，独立视图 ===== */
 @media(max-width:720px){
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .shell{padding:0 14px 28px}
- .topbar-in{padding:10px 14px}.brand small{display:none}
- .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 18px rgba(26,32,51,.06)}
- .nav button{flex:1;padding:8px 2px;font-size:12.5px;min-height:52px;border-radius:12px}
- .nav button[data-tab="photo"],.nav button[data-tab="mistakes"]{display:none}
- .hero{padding:24px 2px 4px}
- .homegrid{gap:12px;margin-top:18px}
- .span7,.span5,.span4{grid-column:span 12}
- .layout{grid-template-columns:1fr;margin-top:14px}
- .panel{padding:12px}.panel .notice{display:none}
- .panel .coursewrap{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
- .course{width:auto;flex:none;background:#f1f2f8}
- .maincard{padding:18px 16px;margin-top:14px;min-height:0}
+ .sidebar{display:none}
+ .main{margin-left:0}
+ .mobilebar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:rgba(250,250,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px}
+ .mobilebar .logo{width:32px;height:32px;font-size:17px;border-radius:9px}
+ .mobilebar b{font-size:15.5px}
+ .mobilebar span{margin-left:auto;font-size:12px;color:var(--muted)}
+ .shell{padding:26px 18px calc(104px + env(safe-area-inset-bottom))}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;flex-direction:row;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+ .nav button{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:11.5px;min-height:54px;border-radius:12px;align-items:center;text-align:center}
+ .nav button .ni{font-size:17px}
+ .nav button[data-tab="photo"]{display:none}
+ .nav-label{display:none}
+ .hero h1{font-size:32px}
+ .continue-card{padding:24px 22px}
+ .statrow{grid-template-columns:1fr 1fr}
+ .statcard.wide{grid-column:span 2}
+ .classgrid{grid-template-columns:1fr;gap:18px}
+ .panel h3{display:none}
+ .panel .notice{display:none}
+ .panel .coursewrap{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .course{width:auto;flex:none;background:var(--surface);border:1px solid var(--line)}
+ .lesson{padding:20px}
  .coursegrid{grid-template-columns:1fr}
  .inputrow input{flex-basis:100%}
  .inputrow .btn{flex:1}
  .msg{max-width:94%}
- .askbar{bottom:calc(76px + env(safe-area-inset-bottom))}
- .photoPanel{padding:16px}
+ .askbar{bottom:calc(82px + env(safe-area-inset-bottom))}
+ .photoPanel{padding:20px}
+ .pagehead h2{font-size:26px}
 }
+@media(max-width:480px){.statrow{grid-template-columns:1fr}.statcard.wide{grid-column:auto}}
 </style></head><body>
-<header class="topbar"><div class="topbar-in">
- <div class="brand"><div class="logo">∑</div><div>MathMate AI<small>高中数学 · 私人教师</small></div></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">∑</div><div><b>MathMate AI</b><small>高中数学 · 私人教师</small></div></div>
  <nav class="nav" aria-label="主导航">
-  <button class="active" data-tab="home" type="button">首页</button><button data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="knowledge" type="button">知识库</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
+  <button class="active" data-tab="home" type="button"><span class="ni">⌂</span>首页</button>
+  <button data-tab="class" type="button"><span class="ni">✦</span>AI 老师</button>
+  <button data-tab="courses" type="button"><span class="ni">▦</span>课程中心</button>
+  <button data-tab="knowledge" type="button"><span class="ni">◈</span>知识库</button>
+  <button data-tab="mistakes" type="button"><span class="ni">↺</span>错题本</button>
+  <button data-tab="progress" type="button"><span class="ni">◔</span>学习档案</button>
+  <div class="nav-label">工具</div>
+  <button data-tab="photo" type="button"><span class="ni">◎</span>拍照识题</button>
  </nav>
-</div></header>
+ <div class="side-foot">先理解，再练习。<br>每天专注一个小知识点。</div>
+</aside>
+<div class="main">
+<header class="mobilebar"><div class="logo">∑</div><b>MathMate AI</b><span>高中数学 · 私人教师</span></header>
 <div class="shell">
+
 <section id="homeView">
  <div class="hero">
   <div class="eyebrow">MATHMATE AI · 私人数学教师</div>
-  <h1>让数学，真正学得明白。</h1>
+  <h1>欢迎回来，<br>让数学真正学得明白。</h1>
   <p>不急着给答案。先了解你怎么想，再用适合你的方式讲清楚每一步。</p>
  </div>
- <div class="homegrid">
-  <div class="hcard span7">
+ <div class="continue-card">
+  <div class="cc-main">
    <h3>继续学习</h3>
    <div class="continue-name" id="homeCurrent">函数的概念</div>
    <p class="sub" id="homeCurrentSub"></p>
    <div class="meter"><span id="homeCurrentBar"></span></div>
    <p class="sub" id="homeCurrentStat"></p>
-   <button class="btn" id="homeContinue" type="button">继续上课</button>
   </div>
-  <div class="hcard span5">
+  <button class="btn" id="homeContinue" type="button">继续上课 →</button>
+ </div>
+ <div class="statrow">
+  <div class="statcard">
    <h3>今日学习目标</h3>
    <div class="goalnum"><span id="homeToday">0</span><span style="font-size:16px;color:var(--muted)"> / 5 题</span></div>
    <div class="meter"><span id="homeTodayBar"></span></div>
    <p class="sub" id="homeTodayText">今天完成 5 道练习，稳步推进。</p>
   </div>
-  <div class="hcard span7">
+  <div class="statcard">
    <h3>学习进度概览</h3>
-   <div class="meter"><span id="homeProgressBar"></span></div>
+   <div class="meter" style="margin-top:22px"><span id="homeProgressBar"></span></div>
    <p class="sub" id="homeProgressText"></p>
    <button class="btn ghost" data-goto="progress" type="button">查看学习档案</button>
   </div>
-  <div class="hcard span5">
+  <div class="statcard wide">
    <h3>最近学习</h3>
    <div id="homeRecent"><p class="sub">还没有练习记录，从继续学习开始吧。</p></div>
   </div>
-  <div class="span12 quickgrid">
-   <button class="quick" data-goto="class" type="button"><span class="qi">✦</span><b>AI 老师</b><span>随时提问，引导讲解</span></button>
-   <button class="quick" data-goto="courses" type="button"><span class="qi">▦</span><b>课程中心</b><span>13 章课程卡片</span></button>
-   <button class="quick" data-goto="knowledge" type="button"><span class="qi">◈</span><b>知识库</b><span>38 个知识点练习</span></button>
-   <button class="quick" data-goto="photo" type="button"><span class="qi">◎</span><b>拍照识题</b><span>拍下题目交给老师</span></button>
-   <button class="quick" data-goto="mistakes" type="button"><span class="qi">↺</span><b>错题本</b><span id="homeMistakeCount">回顾未解决错题</span></button>
-   <button class="quick" data-goto="progress" type="button"><span class="qi">◔</span><b>学习档案</b><span>统计、薄弱点与备份</span></button>
+ </div>
+ <button class="ai-entry" data-goto="class" type="button"><span class="qi">✦</span><span><b>问 AI 老师</b><span>随时提问，引导讲解，不直接公布答案</span></span><span class="go">开始 →</span></button>
+ <div class="homelinks">
+  <button data-goto="courses" type="button">课程中心</button>
+  <button data-goto="knowledge" type="button">知识库 · 38 个知识点</button>
+  <button data-goto="photo" type="button">拍照识题</button>
+  <button data-goto="mistakes" type="button">错题本 · <span id="homeMistakeCount">回顾未解决错题</span></button>
+ </div>
+</section>
+
+<section id="classView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">AI 老师</div><h2>和老师一起学</h2><p>先讲概念，再带你做题。卡住时随时在下方提问。</p></div>
+ <div class="classgrid">
+  <aside class="panel"><h3>课程目录</h3><div class="coursewrap" id="courseList"></div><div class="notice">学习建议：每天专注一个小知识点。先理解，再练习，不靠刷题硬撑。</div></aside>
+  <div class="lessonwrap">
+   <div class="row"><span class="small">当前课程 · 高中数学</span><span class="tag">循序渐进</span></div>
+   <h2 id="lessonTitle"></h2><div class="small" id="lessonSubtitle"></div>
+   <div class="lesson" id="lessonBody"></div>
+   <div class="row"><div class="sectiontitle" id="pTitle" style="margin-top:6px"></div><button class="btn ghost" id="nextP" type="button">换一题</button></div>
+   <div class="question" id="problem"></div>
+   <div class="inputrow"><input id="answer" maxlength="200" placeholder="写下你的答案或思路…" autocomplete="off"><button class="btn secondary" id="submit" type="button">提交给老师</button><button class="btn ghost" id="hint" type="button">给我提示</button></div>
+   <div id="feedback" aria-live="polite"></div>
+   <div class="ask"><div class="row"><div class="sectiontitle" style="margin-top:0">随时向老师提问</div><span class="small" id="aiStatus">正在检测 AI 服务…</span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="askbar"><textarea id="askText" maxlength="500" placeholder="向老师提问，例如：为什么一个 x 不能对应两个不同的 y？"></textarea><button class="btn" id="askBtn" type="button">发送问题</button></div>
+    <p class="small" style="margin-top:10px">也可以 <button class="btn ghost" data-goto="photo" type="button" style="min-height:44px;padding:8px 14px">◎ 拍照识题</button> 把题目交给老师。</p>
+   </div>
   </div>
  </div>
 </section>
-<section id="classView" class="layout hidden">
- <aside class="panel"><h3>课程目录</h3><div class="coursewrap" id="courseList"></div><div class="notice">学习建议：每天专注一个小知识点。先理解，再练习，不靠刷题硬撑。</div></aside>
- <main class="maincard">
-  <div class="row"><span class="small">当前课程 · 高中数学</span><span class="tag">循序渐进</span></div>
-  <h2 id="lessonTitle"></h2><div class="small" id="lessonSubtitle"></div>
-  <div class="lesson" id="lessonBody"></div>
-  <div class="row"><div class="sectiontitle" id="pTitle"></div><button class="btn ghost" id="nextP" type="button">换一题</button></div>
-  <div class="question" id="problem"></div>
-  <div class="inputrow"><input id="answer" maxlength="200" placeholder="写下你的答案或思路…" autocomplete="off"><button class="btn" id="submit" type="button">提交给老师</button><button class="btn ghost" id="hint" type="button">给我提示</button></div>
-  <div id="feedback" aria-live="polite"></div>
-  <div class="ask"><div class="row"><div class="sectiontitle">随时向老师提问</div><span class="small" id="aiStatus">正在检测 AI 服务…</span></div>
-   <div class="chat" id="chat" aria-live="polite"></div>
-   <div class="askbar"><textarea id="askText" maxlength="500" placeholder="向老师提问，例如：为什么一个 x 不能对应两个不同的 y？"></textarea><button class="btn" id="askBtn" type="button">发送问题</button></div></div>
- </main>
+
+<section id="coursesView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">课程中心</div><h2>高中数学课程</h2><p>13 章完整路径，从集合、函数到概率统计。点章节进入知识库练习，或从下方课堂课程开始上课。</p></div>
+ <div class="coursegrid" id="chapterGrid"><p class="small">正在加载章节…</p></div>
+ <div class="sectiontitle">课堂课程</div>
+ <div class="coursegrid" id="courseGrid"></div>
 </section>
-<section id="coursesView" class="maincard hidden"><h2>课程中心</h2><p class="small">按高中数学主要知识模块组织课程。每个模块包含概念讲解、易错点、例题与分层练习。点击课程进入课堂。</p><div class="sectiontitle">13 章课程</div><div class="coursegrid" id="chapterGrid"><p class="small">正在加载章节…</p></div><div class="sectiontitle">课堂课程</div><div class="coursegrid" id="courseGrid"></div></section>
-<section id="photoView" class="maincard hidden">
- <h2>拍照识题</h2><p class="small">上传一道高中数学题，AI 先识别题目。请核对识别结果，再交给老师讲解。</p>
+
+<section id="photoView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">拍照识题</div><h2>拍下题目，交给老师</h2><p>上传一道高中数学题，AI 先识别题目。请核对识别结果，再交给老师讲解。</p></div>
  <div class="photoPanel">
   <label class="small" for="photoFile">拍摄或选择题目图片（JPG / PNG / WEBP，最大 5MB）</label>
   <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
   <img id="photoPreview" class="photoPreview hidden" alt="题目图片预览">
   <div class="row" style="justify-content:flex-start;margin-top:12px;flex-wrap:wrap">
-   <button class="btn" id="recognizeImage" type="button">识别题目</button>
+   <button class="btn secondary" id="recognizeImage" type="button">识别题目</button>
    <button class="btn ghost" id="clearImage" type="button">重新选择</button>
   </div>
   <div id="photoStatus" class="small" aria-live="polite"></div>
   <label class="small" for="recognizedText">识别结果（可以手动修改）</label>
   <textarea id="recognizedText" maxlength="3000" placeholder="识别出的数学题会显示在这里……"></textarea>
-  <button class="btn secondary" id="askRecognized" type="button">确认题目，交给 AI 老师讲解</button>
+  <button class="btn" id="askRecognized" type="button">确认题目，交给 AI 老师讲解</button>
  </div>
  <div class="notice">图片只会在本次识别请求中发送到你配置的 Groq 服务，不会保存到 MathMate 服务器。识别结果请先核对，尤其是负号、指数、根号和几何符号。</div>
 </section>
-<section id="knowledgeView" class="maincard hidden"><h2>高中数学知识库</h2><p class="small">按章节浏览知识点、前置知识与常见薄弱点。AI 老师讲解时会按相关性匹配这里的知识点。题目均为自编已核验练习，非高考真题。</p><div class="sectiontitle">为你推荐（根据学习记录）</div><div id="recommendList"><p class="small">正在加载推荐…</p></div><div id="practicePanel" class="hidden" style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px"></div><div class="sectiontitle">章节与知识点（每个知识点都可学习练习）</div><div id="knowledgeList"><p class="small">正在加载知识库…</p></div></section>
-<section id="mistakesView" class="maincard hidden"><div class="row"><h2>错题本</h2><label class="small"><input type="checkbox" id="onlyOpen" checked> 只看未解决</label></div><p class="small">答错的题会自动记录。点“重做”回到课堂再试一次，做对后会自动标记为已解决。</p><div id="mistakeBook"></div></section>
-<section id="progressView" class="maincard hidden"><h2>我的学习档案</h2><p class="small">学习记录只保存在这台设备的浏览器里（localStorage），服务器不保存。换设备或备份时，请导出 JSON 文件再在另一台设备导入。</p><div class="metricgrid" style="margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="metric"><span class="small">已完成练习</span><b id="doneCount">0</b></div><div class="metric"><span class="small">正确次数</span><b id="correctCount">0</b></div><div class="metric"><span class="small">已掌握知识点</span><b id="masteredCount">0</b></div><div class="metric"><span class="small">待解决错题</span><b id="openCount">0</b></div></div><div class="sectiontitle">学习进度</div><div class="meter"><span id="progressBar"></span></div><p class="small" id="progressText"></p><div class="sectiontitle">薄弱知识点（根据本地记录）</div><div id="weakList"><p class="small">暂无足够记录。</p></div><div class="sectiontitle">备份与换设备（导出 / 导入 JSON）</div><p class="small">导出会下载一个 JSON 文件，包含学习记录与进度；导入时按记录编号去重合并，不会覆盖本机已有记录。清除浏览器数据前请先导出。</p><div class="inputrow"><button class="btn secondary" id="exportBtn" type="button">导出学习记录 JSON</button><label class="btn ghost" for="importFile" style="display:inline-block">导入学习记录 JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div><p class="small" id="importStatus" aria-live="polite"></p><button class="btn ghost" id="resetProgress" type="button" style="margin-top:14px">清空本机学习记录</button><div class="notice">学习记录只保存在本浏览器，后端不保存。向 AI 老师提问时，当前题目和提问内容会发送到后端；不会发送姓名等个人信息。</div></section>
+
+<section id="knowledgeView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">知识库</div><h2>高中数学知识库</h2><p>按章节浏览知识点、前置知识与常见薄弱点。AI 老师讲解时会按相关性匹配这里的知识点。题目均为自编已核验练习，非高考真题。</p></div>
+ <div class="sectiontitle" style="margin-top:0">为你推荐（根据学习记录）</div>
+ <div id="recommendList"><p class="small">正在加载推荐…</p></div>
+ <div id="practicePanel" class="hidden"></div>
+ <div class="sectiontitle">章节与知识点（每个知识点都可学习练习）</div>
+ <div id="knowledgeList"><p class="small">正在加载知识库…</p></div>
+</section>
+
+<section id="mistakesView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">错题本</div><h2>错题本</h2><p>答错的题会自动记录。点“重做”回到课堂再试一次，做对后会自动标记为已解决。</p></div>
+ <label class="small"><input type="checkbox" id="onlyOpen" checked> 只看未解决</label>
+ <div id="mistakeBook"></div>
+</section>
+
+<section id="progressView" class="hidden">
+ <div class="pagehead"><div class="eyebrow">学习档案</div><h2>我的学习档案</h2><p>学习记录只保存在这台设备的浏览器里（localStorage），服务器不保存。换设备或备份时，请导出 JSON 文件再在另一台设备导入。</p></div>
+ <div class="metricgrid">
+  <div class="metric"><span class="small">已完成练习</span><b id="doneCount">0</b></div>
+  <div class="metric"><span class="small">正确次数</span><b id="correctCount">0</b></div>
+  <div class="metric"><span class="small">已掌握知识点</span><b id="masteredCount">0</b></div>
+  <div class="metric"><span class="small">待解决错题</span><b id="openCount">0</b></div>
+ </div>
+ <div class="sectiontitle">学习进度</div>
+ <div class="meter"><span id="progressBar"></span></div>
+ <p class="small" id="progressText"></p>
+ <div class="sectiontitle">薄弱知识点（根据本地记录）</div>
+ <div id="weakList"><p class="small">暂无足够记录。</p></div>
+ <div class="sectiontitle">备份与换设备（导出 / 导入 JSON）</div>
+ <p class="small">导出会下载一个 JSON 文件，包含学习记录与进度；导入时按记录编号去重合并，不会覆盖本机已有记录。清除浏览器数据前请先导出。</p>
+ <div class="inputrow"><button class="btn secondary" id="exportBtn" type="button">导出学习记录 JSON</button><label class="btn ghost" for="importFile">导入学习记录 JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
+ <p class="small" id="importStatus" aria-live="polite"></p>
+ <button class="btn ghost" id="resetProgress" type="button" style="margin-top:14px">清空本机学习记录</button>
+ <div class="notice">学习记录只保存在本浏览器，后端不保存。向 AI 老师提问时，当前题目和提问内容会发送到后端；不会发送姓名等个人信息。</div>
+</section>
+
 <div class="foot">MathMate AI · 版本 0.5（知识库阶段）· 知识库 + 本地学习记录 + AI 引导 + 拍照识题</div>
+</div>
+</div>
+<nav class="nav bottomnav" aria-label="手机导航">
+ <button class="active" data-tab="home" type="button"><span class="ni">⌂</span>首页</button>
+ <button data-tab="class" type="button"><span class="ni">✦</span>AI 老师</button>
+ <button data-tab="courses" type="button"><span class="ni">▦</span>课程</button>
+ <button data-tab="knowledge" type="button"><span class="ni">◈</span>知识库</button>
+ <button data-tab="mistakes" type="button"><span class="ni">↺</span>错题</button>
+ <button data-tab="progress" type="button"><span class="ni">◔</span>档案</button>
+</nav>
 </div>
 <script>
 const lessons={
@@ -302,6 +407,7 @@ function choose(name,i){if(name!==current){chat=[];renderChat();$("askText").val
 function showTab(tab){
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   tabs.forEach(t=>$(t+"View").classList.toggle("hidden",t!==tab)); // V0.2 此处比较写错，切换标签会让所有页面消失
+  try{window.scrollTo(0,0)}catch{}
   if(tab==="home")renderHome();if(tab==="progress")updateProgress();if(tab==="courses"){renderCourses();renderChapterCards()}if(tab==="mistakes")renderMistakes();if(tab==="knowledge"){loadKnowledge();loadRecommend()}
 }
 function renderCourses(){
@@ -817,7 +923,8 @@ async function renderChapterCards(){
   box.innerHTML=kbData.chapters.map(ch=>{
     const pts=kbData.points.filter(p=>p.chapterId===ch.id);
     const practiced=pts.filter(p=>computeLocalMastery(localRecords)[p.id]).length;
-    return `<div class="coursebox chapterCard" data-chapter="${esc(ch.id)}" tabindex="0" role="button"><strong>${esc(ch.name)}</strong><span class="small">${esc((ch.textbooks||[]).join(" · "))}</span><div class="meter"><span style="width:${pts.length?practiced/pts.length*100:0}%"></span></div><span class="small">${pts.length} 个知识点 · 已练习 ${practiced} 个</span></div>`;
+    const intro=pts.map(x=>x.name).join("、");
+    return `<div class="coursebox chapterCard" data-chapter="${esc(ch.id)}" tabindex="0" role="button"><span class="chapno">第 ${ch.order||""} 章</span><strong>${esc(ch.name)}</strong><span class="small chapintro">${esc(intro)}</span><div class="meter"><span style="width:${pts.length?practiced/pts.length*100:0}%"></span></div><span class="small">${pts.length} 个知识点 · 已练习 ${practiced} 个</span><span class="enter">进入学习 →</span></div>`;
   }).join("");
   document.querySelectorAll(".chapterCard").forEach(c=>{
     const go=()=>{showTab("knowledge");setTimeout(()=>{const d=document.querySelectorAll("details.chapter");const i=kbData.chapters.findIndex(x=>x.id===c.dataset.chapter);if(d[i]){d[i].open=true;if(d[i].scrollIntoView)d[i].scrollIntoView({behavior:"smooth",block:"start"})}},350)};

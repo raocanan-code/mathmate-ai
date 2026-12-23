@@ -20,4 +20,19 @@ ok(html.includes("学习并练习这个知识点")&&html.includes("startPointPra
 ok(html.includes('<details class="chapter">'),"知识库章节折叠");
 ok(html.includes('id="chapterGrid"')&&html.includes("renderChapterCards"),"课程中心 13 章卡片");
 ok(!/linear-gradient\(120deg,#111b2d/.test(html),"去除旧深色廉价渐变头图");
+
+/* 第二次 UI 重构：信息架构 */
+ok(html.includes('class="sidebar"')&&/\.sidebar\{position:fixed/.test(html),"电脑端左侧固定导航栏");
+["home","class","courses","knowledge","mistakes","progress","photo"].forEach(t=>
+  ok((html.match(new RegExp('data-tab="'+t+'"','g'))||[]).length>=1,"侧栏导航含: "+t));
+ok(html.includes('class="nav bottomnav"')&&html.includes('class="mobilebar"'),"手机端顶栏+底部导航");
+ok(/\.main\{[^}]*margin-left:248px/.test(html),"右侧内容区独立于侧栏");
+const home=html.slice(html.indexOf('id="homeView"'),html.indexOf('id="classView"'));
+ok(home.includes("继续学习")&&home.includes("今日学习目标")&&home.includes("学习进度概览")&&home.includes("最近学习")&&home.includes("问 AI 老师"),"首页只留欢迎/继续/目标/进度/最近/AI入口");
+ok(!home.includes('id="knowledgeList"')&&!home.includes('id="chapterGrid"')&&!home.includes('id="photoFile"')&&!home.includes('id="courseGrid"'),"首页不堆完整知识库/课程/拍照");
+ok(html.includes('class="lessonwrap"')&&/\.lessonwrap\{max-width:760px;margin:0 auto/.test(html),"AI老师对话区居中限宽");
+ok(html.includes("进入学习 →")&&html.includes("chapintro")&&html.includes("个知识点 · 已练习"),"课程卡含介绍/知识点数/进度/进入按钮");
+ok(!/linear-gradient/.test(html),"无廉价渐变");
+ok((html.match(/<section id="\w+View"/g)||[]).length===7,"7 个独立视图 section");
+ok(html.includes('try{window.scrollTo(0,0)}catch{}'),"视图切换回顶部不纵向堆叠寻找");
 console.log(`\n通过 ${pass}，失败 ${fail}`);process.exit(fail?1:0);
