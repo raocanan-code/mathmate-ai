@@ -6,7 +6,7 @@ const html=fs.readFileSync(path.join(__dirname,"mathmate_ai_v0_4.html"),"utf8");
 ok(/name="viewport"[^>]*width=device-width/.test(html)&&html.includes("viewport-fit=cover"),"viewport 含 viewport-fit=cover");
 ok(html.includes('id="homeView"')&&html.includes("继续学习")&&html.includes("今日学习目标")&&html.includes("学习进度概览")&&html.includes("最近学习"),"首页含继续学习/今日目标/进度/最近学习");
 ok(html.includes('data-tab="home"')&&html.includes('tabs=["home","class","courses","photo","knowledge","mistakes","progress"]'),"导航含首页且 tabs 完整");
-ok(/@media\(max-width:720px\)[\s\S]*?\.nav\{position:fixed;left:0;right:0;bottom:0/.test(html),"手机端底部固定导航");
+ok(/@media\(max-width:720px\)[\s\S]*?\.bottomnav\{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999/.test(html),"手机端底部固定导航");
 ok(html.includes('class="askbar"')&&/\.askbar\{position:sticky/.test(html),"AI 输入区 sticky 不被键盘遮挡");
 ok(/\.btn\{[^}]*min-height:44px/.test(html)&&/\.nav button\{[^}]*min-height:44px/.test(html),"按钮点击区 ≥44px");
 ok(/input[^{]*\{[^}]*font-size:16px/.test(html)||html.includes("font-size:16px;min-width:0"),"输入框 16px 防手机缩放");
