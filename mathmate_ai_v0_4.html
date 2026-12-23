@@ -2,30 +2,189 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
 <title>MathMate AI · 高中数学私人教师</title>
 <style>
-:root{--bg:#f4f6fb;--ink:#172033;--muted:#718096;--line:#e6eaf1;--brand:#6558e8;--brand2:#8d83ff;--navy:#101827;--card:#fff;--green:#16845b;--red:#c45151}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.shell{max-width:1120px;margin:auto;padding:22px}.top{background:linear-gradient(120deg,#111b2d,#26395b);color:white;border-radius:24px;padding:28px 30px;position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-50px;top:-125px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.logo{width:42px;height:42px;border-radius:13px;background:#a79fff;color:#18213a;display:grid;place-items:center;font-size:23px}.eyebrow{font-size:12px;letter-spacing:.12em;color:#b9c5dc;margin-top:26px}.top h1{font-size:clamp(27px,4vw,42px);margin:8px 0}.top p{color:#c6d0e2;margin:0;max-width:600px;line-height:1.7}.stats{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.stat{background:#ffffff12;border:1px solid #ffffff18;border-radius:12px;padding:10px 14px;font-size:13px}.nav{display:flex;gap:8px;margin:18px 0}.nav button{border:0;background:transparent;color:#657086;padding:11px 18px;border-radius:12px;font-weight:650}.nav button.active{background:#e9e7ff;color:#5145c9}.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.panel,.maincard{background:var(--card);border:1px solid var(--line);border-radius:18px}.panel{padding:18px;height:max-content}.panel h3{font-size:14px;margin:0 0 14px}.course{display:block;width:100%;text-align:left;border:1px solid transparent;background:white;border-radius:11px;padding:11px 12px;color:#48546a;margin:5px 0}.course.active{background:#f0efff;border-color:#dcd8ff;color:#5145c9;font-weight:700}.small{font-size:12px;color:var(--muted);line-height:1.6}.maincard{padding:24px;min-height:500px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:11px;color:#18835c;background:#e9f8f1;padding:5px 9px;border-radius:99px;font-weight:700}.maincard h2{font-size:25px;margin:8px 0}.lesson{background:#f7f8fc;border:1px solid #edf0f5;border-radius:14px;padding:18px;margin:17px 0;line-height:1.85}.formula{font-family:Georgia,serif;font-size:25px;text-align:center;background:white;border:1px solid var(--line);padding:15px;border-radius:10px;margin:12px 0}.sectiontitle{font-size:14px;font-weight:750;margin:22px 0 10px}.question{font-size:17px;line-height:1.7}.inputrow{display:flex;gap:9px;margin-top:14px}.inputrow input,.ask textarea{min-width:0;flex:1;border:1px solid #dce2ec;border-radius:10px;padding:12px;outline:none}.inputrow input:focus,.ask textarea:focus{border-color:var(--brand)}.btn{border:0;background:var(--brand);color:white;border-radius:10px;padding:11px 16px;font-weight:700}.btn.secondary{background:#f0efff;color:#5145c9}.btn.ghost{background:#f4f6fa;color:#526078}.feedback{padding:13px;border-radius:11px;margin-top:13px;line-height:1.65;font-size:14px}.good{background:#eaf8f1;color:#176b4d}.retry{background:#fff4e9;color:#89521e}.ask{margin-top:22px}.ask textarea{width:100%;min-height:82px;resize:vertical}.ask .btn{margin-top:9px}.chatreply{background:#f2f3ff;border-left:3px solid var(--brand);padding:13px;border-radius:9px;margin-top:12px;line-height:1.7;font-size:14px}.hidden{display:none!important}.coursegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.coursebox{border:1px solid var(--line);padding:16px;border-radius:13px;cursor:pointer}.coursebox:hover{border-color:#bcb5ff;background:#faf9ff}.coursebox strong{display:block;margin-bottom:6px}.meter{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:var(--brand);width:0}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{border:1px solid var(--line);border-radius:13px;padding:17px}.metric b{font-size:25px;display:block}.foot{text-align:center;color:#98a1b1;font-size:11px;padding:22px 0}.mistake{border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0}.mistake strong{display:block;margin-bottom:5px}.mistake p{margin:4px 0}.notice{background:#fff8e9;border:1px solid #f4e4b9;color:#775c24;padding:12px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:16px}
-@media(max-width:720px){.shell{padding:12px}.top{padding:22px 19px;border-radius:18px}.layout{grid-template-columns:1fr}.panel{padding:14px}.panel .coursewrap{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.maincard{padding:18px}.coursegrid{grid-template-columns:1fr}.metricgrid{grid-template-columns:1fr 1fr}.inputrow{flex-wrap:wrap}.inputrow input{flex-basis:100%}.nav{overflow:auto}.nav button{white-space:nowrap}.top:after{opacity:.4}}
-.chat{display:flex;flex-direction:column;gap:9px;margin-top:10px}.msg{max-width:92%;padding:11px 13px;border-radius:12px;line-height:1.7;font-size:14px;word-break:break-word}.msg.u{align-self:flex-end;background:#e9e7ff}.msg.a{align-self:flex-start;background:#f2f3ff;border-left:3px solid var(--brand)}.msg.s{align-self:center;background:#fff8e9;color:#775c24;font-size:12px}.mistake .btn{margin:6px 6px 0 0;padding:8px 13px}.mistake .tag{margin-left:6px}.coursebox .meter{margin:10px 0 6px}.course{white-space:nowrap}:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-@media(min-width:721px) and (max-width:960px){.layout{grid-template-columns:200px 1fr}}
-@media(max-width:720px){body{padding-bottom:76px}.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;overflow:visible}.nav button{flex:1;padding:10px 2px;font-size:13px}.panel .coursewrap{display:flex;overflow-x:auto;gap:6px}.course{width:auto;flex:none;margin:0}.panel .notice{display:none}.inputrow .btn{flex:1}.msg{max-width:100%}}
-.photoPanel{border:1px solid var(--line);background:#fafbff;border-radius:15px;padding:18px;margin:16px 0}.photoPanel input[type=file]{display:block;margin:12px 0;max-width:100%}.photoPreview{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto;border-radius:12px;border:1px solid var(--line);background:white}.photoPanel textarea{display:block;width:100%;min-height:130px;margin:10px 0 14px;border:1px solid #dce2ec;border-radius:10px;padding:12px;resize:vertical}.photoPanel .small{display:block;margin-top:12px}@media(max-width:600px){.photoPanel{padding:13px}.nav{overflow-x:auto}.nav button{white-space:nowrap;padding:10px 13px}}\n</style></head><body>
+:root{--bg:#f7f8fc;--ink:#1a2033;--muted:#6b7280;--line:#e7e9f2;--brand:#5b5bd6;--brand-dark:#4747b8;--brand-soft:#eef0fe;--card:#fff;--green:#12805c;--green-soft:#e7f6f0;--amber:#9a6206;--amber-soft:#fdf3e0;--red:#c0453e;--radius:16px;--shadow:0 1px 2px rgba(26,32,51,.04),0 8px 24px rgba(26,32,51,.05)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;overflow-x:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.shell{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav button{border:0;background:transparent;color:#4b5568;padding:10px 14px;min-height:44px;border-radius:10px;font-weight:600;font-size:14px}
+.nav button:hover{background:#eceef7}
+.nav button.active{background:var(--brand-soft);color:var(--brand-dark)}
+/* 首页 */
+.hero{padding:36px 4px 8px}
+.hero .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+.hero h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0;max-width:560px}
+.homegrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:24px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.hcard h3{margin:0 0 6px;font-size:15px}
+.hcard .sub{color:var(--muted);font-size:13px}
+.span7{grid-column:span 7}.span5{grid-column:span 5}.span4{grid-column:span 4}.span12{grid-column:span 12}
+.continue-name{font-size:20px;font-weight:700;margin:4px 0}
+.goalnum{font-size:30px;font-weight:750;line-height:1.1}
+.meter{height:8px;background:#eceef6;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.meter span{display:block;height:100%;background:var(--brand);width:0;border-radius:99px;transition:width .3s}
+.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:44px;box-shadow:var(--shadow);color:var(--ink)}
+.quick:hover{border-color:#c9ccf5}
+.quick .qi{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:18px}
+.quick b{font-size:14px}.quick span{font-size:12px;color:var(--muted)}
+.recentitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.recentitem:first-of-type{border-top:0}
+.pill{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;height:fit-content}
+.pill.ok{background:var(--green-soft);color:var(--green)}.pill.no{background:var(--amber-soft);color:var(--amber)}
+/* 通用卡片与按钮 */
+.maincard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:22px;box-shadow:var(--shadow);min-height:400px}
+.maincard h2{font-size:22px;margin:4px 0 8px;letter-spacing:-.01em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;height:max-content;box-shadow:var(--shadow)}
+.panel h3{font-size:13px;color:var(--muted);margin:2px 4px 10px;letter-spacing:.06em}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:22px;align-items:start}
+.layout .maincard{margin-top:0}
+.course{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;min-height:44px;border-radius:10px;color:#3f475c;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course:hover{background:#f1f2f9}.course.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+.small{font-size:13px;color:var(--muted);line-height:1.65}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{font-size:11px;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.lesson{background:#fafbfe;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;line-height:1.9;font-size:15px}
+.formula{font-family:Georgia,"Times New Roman",serif;font-size:22px;text-align:center;background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0;overflow-x:auto}
+.sectiontitle{font-size:15px;font-weight:700;margin:24px 0 10px}
+.question{font-size:17px;line-height:1.75;font-weight:600}
+.inputrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.inputrow input,.ask textarea,.photoPanel textarea{font-size:16px;min-width:0;flex:1;border:1px solid #d8dbe8;border-radius:12px;padding:12px 14px;outline:none;background:#fff;color:var(--ink)}
+.inputrow input:focus,.ask textarea:focus,.photoPanel textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--brand-dark)}.btn:disabled{opacity:.55;cursor:default}
+.btn.secondary{background:var(--brand-soft);color:var(--brand-dark)}.btn.secondary:hover{background:#e2e5fd}
+.btn.ghost{background:#f1f2f8;color:#454e66}.btn.ghost:hover{background:#e7e9f3}
+label.btn{cursor:pointer}
+.feedback{padding:14px 16px;border-radius:12px;margin-top:14px;line-height:1.7;font-size:14px}
+.good{background:var(--green-soft);color:#0d5c40}.retry{background:var(--amber-soft);color:#7a4d05}
+.hidden{display:none!important}
+.coursegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.coursebox{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;background:#fff;min-width:0}
+.coursebox:hover{border-color:#c9ccf5;box-shadow:var(--shadow)}
+.coursebox strong{display:block;margin-bottom:4px;font-size:15px}
+.coursebox .meter{margin:12px 0 6px}
+.metricgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:20px 0}
+.metric{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fafbfe}
+.metric b{font-size:28px;display:block;line-height:1.2}
+.foot{text-align:center;color:#9aa1b5;font-size:12px;padding:28px 0 8px}
+.mistake{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
+.mistake strong{font-size:15px}.mistake p{margin:6px 0}
+.mistake .btn{margin:8px 8px 0 0}.mistake .tag{margin-left:8px}
+.notice{background:var(--amber-soft);border:1px solid #f0dfba;color:#7a5a14;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.65;margin-top:16px}
+/* AI 老师聊天 */
+.ask{margin-top:28px;border-top:1px solid var(--line);padding-top:6px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:40px}
+.msg{max-width:85%;padding:12px 15px;border-radius:16px;line-height:1.75;font-size:14.5px;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:#f1f2f9;border-bottom-left-radius:6px}
+.msg.s{align-self:center;background:var(--amber-soft);color:#7a5a14;font-size:12.5px;border-radius:10px}
+.askbar{position:sticky;bottom:14px;display:flex;gap:10px;align-items:flex-end;background:rgba(255,255,255,.96);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:5}
+.askbar textarea{flex:1;min-height:46px;max-height:130px;resize:vertical;border:0!important;box-shadow:none!important;padding:10px 6px}
+.askbar .btn{flex:none}
+/* 知识库折叠 */
+details.chapter{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff;overflow:hidden}
+details.chapter summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+details.chapter summary::-webkit-details-marker{display:none}
+details.chapter summary .chev{color:var(--muted);transition:transform .2s;flex:none}
+details.chapter[open] summary .chev{transform:rotate(90deg)}
+.chapter-body{padding:0 18px 14px}
+.pointrow{border-top:1px solid var(--line);padding:14px 0}
+.pointrow b{font-size:14.5px}
+#practicePanel{margin-top:18px;border:1px solid #d5d8f8;background:#fbfbff;border-radius:16px;padding:20px}
+/* 拍照 */
+.photoPanel{border:1.5px dashed #c9ccf5;background:#fbfbff;border-radius:16px;padding:22px;margin:16px 0}
+.photoPanel input[type=file]{display:block;margin:12px 0;max-width:100%;font-size:14px;min-height:44px}
+.photoPreview{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.photoPanel textarea{display:block;width:100%;min-height:120px;margin:10px 0 14px;resize:vertical}
+/* 平板 */
+@media(max-width:900px){.layout{grid-template-columns:190px 1fr}.quickgrid{grid-template-columns:repeat(2,1fr)}}
+/* 手机 */
+@media(max-width:720px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .shell{padding:0 14px 28px}
+ .topbar-in{padding:10px 14px}.brand small{display:none}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 18px rgba(26,32,51,.06)}
+ .nav button{flex:1;padding:8px 2px;font-size:12.5px;min-height:52px;border-radius:12px}
+ .nav button[data-tab="photo"],.nav button[data-tab="mistakes"]{display:none}
+ .hero{padding:24px 2px 4px}
+ .homegrid{gap:12px;margin-top:18px}
+ .span7,.span5,.span4{grid-column:span 12}
+ .layout{grid-template-columns:1fr;margin-top:14px}
+ .panel{padding:12px}.panel .notice{display:none}
+ .panel .coursewrap{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .course{width:auto;flex:none;background:#f1f2f8}
+ .maincard{padding:18px 16px;margin-top:14px;min-height:0}
+ .coursegrid{grid-template-columns:1fr}
+ .inputrow input{flex-basis:100%}
+ .inputrow .btn{flex:1}
+ .msg{max-width:94%}
+ .askbar{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .photoPanel{padding:16px}
+}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+ <div class="brand"><div class="logo">∑</div><div>MathMate AI<small>高中数学 · 私人教师</small></div></div>
+ <nav class="nav" aria-label="主导航">
+  <button class="active" data-tab="home" type="button">首页</button><button data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="knowledge" type="button">知识库</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
+ </nav>
+</div></header>
 <div class="shell">
-<header class="top">
- <div class="brand"><div class="logo">∑</div><div>MathMate AI<div style="font-size:11px;font-weight:500;color:#b9c5dc">高中数学 · 私人教师</div></div></div>
- <div class="eyebrow">私人数学教师</div>
- <h1>让数学，真正学得明白。</h1>
- <p>不急着给答案。先了解你怎么想，再用适合你的方式讲清楚每一步。</p>
- <div class="stats"><div class="stat">📘 高中数学</div><div class="stat">👩‍🏫 一对一引导式教学</div><div class="stat">📱 手机 / 电脑适配</div></div>
-</header>
-<nav class="nav" aria-label="主导航">
- <button class="active" data-tab="class" type="button">我的课堂</button><button data-tab="courses" type="button">课程中心</button><button data-tab="photo" type="button">拍照解题</button><button data-tab="knowledge" type="button">知识库</button><button data-tab="mistakes" type="button">错题本</button><button data-tab="progress" type="button">学习档案</button>
-</nav>
-<section id="classView" class="layout">
+<section id="homeView">
+ <div class="hero">
+  <div class="eyebrow">MATHMATE AI · 私人数学教师</div>
+  <h1>让数学，真正学得明白。</h1>
+  <p>不急着给答案。先了解你怎么想，再用适合你的方式讲清楚每一步。</p>
+ </div>
+ <div class="homegrid">
+  <div class="hcard span7">
+   <h3>继续学习</h3>
+   <div class="continue-name" id="homeCurrent">函数的概念</div>
+   <p class="sub" id="homeCurrentSub"></p>
+   <div class="meter"><span id="homeCurrentBar"></span></div>
+   <p class="sub" id="homeCurrentStat"></p>
+   <button class="btn" id="homeContinue" type="button">继续上课</button>
+  </div>
+  <div class="hcard span5">
+   <h3>今日学习目标</h3>
+   <div class="goalnum"><span id="homeToday">0</span><span style="font-size:16px;color:var(--muted)"> / 5 题</span></div>
+   <div class="meter"><span id="homeTodayBar"></span></div>
+   <p class="sub" id="homeTodayText">今天完成 5 道练习，稳步推进。</p>
+  </div>
+  <div class="hcard span7">
+   <h3>学习进度概览</h3>
+   <div class="meter"><span id="homeProgressBar"></span></div>
+   <p class="sub" id="homeProgressText"></p>
+   <button class="btn ghost" data-goto="progress" type="button">查看学习档案</button>
+  </div>
+  <div class="hcard span5">
+   <h3>最近学习</h3>
+   <div id="homeRecent"><p class="sub">还没有练习记录，从继续学习开始吧。</p></div>
+  </div>
+  <div class="span12 quickgrid">
+   <button class="quick" data-goto="class" type="button"><span class="qi">✦</span><b>AI 老师</b><span>随时提问，引导讲解</span></button>
+   <button class="quick" data-goto="courses" type="button"><span class="qi">▦</span><b>课程中心</b><span>13 章课程卡片</span></button>
+   <button class="quick" data-goto="knowledge" type="button"><span class="qi">◈</span><b>知识库</b><span>38 个知识点练习</span></button>
+   <button class="quick" data-goto="photo" type="button"><span class="qi">◎</span><b>拍照识题</b><span>拍下题目交给老师</span></button>
+   <button class="quick" data-goto="mistakes" type="button"><span class="qi">↺</span><b>错题本</b><span id="homeMistakeCount">回顾未解决错题</span></button>
+   <button class="quick" data-goto="progress" type="button"><span class="qi">◔</span><b>学习档案</b><span>统计、薄弱点与备份</span></button>
+  </div>
+ </div>
+</section>
+<section id="classView" class="layout hidden">
  <aside class="panel"><h3>课程目录</h3><div class="coursewrap" id="courseList"></div><div class="notice">学习建议：每天专注一个小知识点。先理解，再练习，不靠刷题硬撑。</div></aside>
  <main class="maincard">
   <div class="row"><span class="small">当前课程 · 高中数学</span><span class="tag">循序渐进</span></div>
@@ -37,10 +196,10 @@
   <div id="feedback" aria-live="polite"></div>
   <div class="ask"><div class="row"><div class="sectiontitle">随时向老师提问</div><span class="small" id="aiStatus">正在检测 AI 服务…</span></div>
    <div class="chat" id="chat" aria-live="polite"></div>
-   <textarea id="askText" maxlength="500" placeholder="例如：为什么一个 x 不能对应两个不同的 y？（Ctrl+Enter 发送）"></textarea><button class="btn secondary" id="askBtn" type="button">发送问题</button></div>
+   <div class="askbar"><textarea id="askText" maxlength="500" placeholder="向老师提问，例如：为什么一个 x 不能对应两个不同的 y？"></textarea><button class="btn" id="askBtn" type="button">发送问题</button></div></div>
  </main>
 </section>
-<section id="coursesView" class="maincard hidden"><h2>课程中心</h2><p class="small">按高中数学主要知识模块组织课程。每个模块包含概念讲解、易错点、例题与分层练习。点击课程进入课堂。</p><div class="coursegrid" id="courseGrid"></div></section>
+<section id="coursesView" class="maincard hidden"><h2>课程中心</h2><p class="small">按高中数学主要知识模块组织课程。每个模块包含概念讲解、易错点、例题与分层练习。点击课程进入课堂。</p><div class="sectiontitle">13 章课程</div><div class="coursegrid" id="chapterGrid"><p class="small">正在加载章节…</p></div><div class="sectiontitle">课堂课程</div><div class="coursegrid" id="courseGrid"></div></section>
 <section id="photoView" class="maincard hidden">
  <h2>拍照识题</h2><p class="small">上传一道高中数学题，AI 先识别题目。请核对识别结果，再交给老师讲解。</p>
  <div class="photoPanel">
@@ -108,7 +267,7 @@ Object.keys(lessons).forEach(k=>{const l=lessons[k],e=extra[k];l.problems=[{q:l.
 
 const API=(window.MATHMATE_API_BASE||"").replace(/\/$/,"");
 const STORAGE_KEY="mathmate_ai_progress_v02"; // 沿用 V0.2 的存储键，保留旧学习记录
-const names=Object.keys(lessons),tabs=["class","courses","photo","knowledge","mistakes","progress"];
+const names=Object.keys(lessons),tabs=["home","class","courses","photo","knowledge","mistakes","progress"];
 let current=names[0],pi=0,tries=0,hintLv=0,lastAns="",chat=[],busy=false,aiOn=false,state=loadState();
 
 function freshState(){return{done:0,correct:0,mastered:[],mistakes:[],solved:{}}}
@@ -143,7 +302,7 @@ function choose(name,i){if(name!==current){chat=[];renderChat();$("askText").val
 function showTab(tab){
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   tabs.forEach(t=>$(t+"View").classList.toggle("hidden",t!==tab)); // V0.2 此处比较写错，切换标签会让所有页面消失
-  if(tab==="progress")updateProgress();if(tab==="courses")renderCourses();if(tab==="mistakes")renderMistakes();if(tab==="knowledge"){loadKnowledge();loadRecommend()}
+  if(tab==="home")renderHome();if(tab==="progress")updateProgress();if(tab==="courses"){renderCourses();renderChapterCards()}if(tab==="mistakes")renderMistakes();if(tab==="knowledge"){loadKnowledge();loadRecommend()}
 }
 function renderCourses(){
   $("courseGrid").innerHTML=names.map(n=>{const s=lessonStat(n);return`<div class="coursebox" data-name="${n}" tabindex="0" role="button"><strong>${n}${s.m?" ✓":""}</strong><span class="small">${lessons[n].sub}</span><div class="meter"><span style="width:${s.m?100:s.c/s.t*100}%"></span></div><span class="small">${s.m?"已掌握":`练习 ${s.c}/${s.t}`}</span></div>`}).join("");
@@ -503,8 +662,8 @@ async function loadKnowledge(){
     const d=kbData,nameOf=id=>POINT_NAMES[id]||id;
     box.innerHTML=d.chapters.map(ch=>{
       const pts=d.points.filter(p=>p.chapterId===ch.id);
-      return `<div class="mistake"><strong>${esc(ch.name)}</strong><p class="small">${esc((ch.textbooks||[]).join(" · "))}</p>`+
-        pts.map(p=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(p.name)}</b>：${esc(p.summary)}<br><span class="small">公式：${esc((p.keyFormulas||[]).join("；")||"无")} · 前置：${esc((p.prerequisites||[]).map(nameOf).join("、")||"无")} · 易错：${esc((p.commonWeaknesses||[]).join("；"))} · 已核验练习 ${d.problems.filter(x=>x.pointIds.includes(p.id)).length} 道 · ${pointMasteryText(p.id)}</span><br><button class="btn secondary practiceBtn" data-point="${esc(p.id)}" type="button" style="margin-top:8px">学习并练习这个知识点</button>${POINT_LESSON[p.id]?` <button class="btn ghost lessonBtn" data-lesson="${esc(POINT_LESSON[p.id])}" type="button" style="margin-top:8px">去对应课堂</button>`:""}</div>`).join("")+"</div>";
+      return `<details class="chapter"><summary><span>${esc(ch.name)} <span class="small">${pts.length} 个知识点</span></span><span class="chev">›</span></summary><div class="chapter-body"><p class="small">${esc((ch.textbooks||[]).join(" · "))}</p>`+
+        pts.map(p=>`<div class="pointrow"><b>${esc(p.name)}</b> <span class="tag">${esc(pointMasteryText(p.id))}</span><br><span class="small">${esc(p.summary)}</span><br><span class="small">公式：${esc((p.keyFormulas||[]).join("；")||"无")} · 前置：${esc((p.prerequisites||[]).map(nameOf).join("、")||"无")} · 易错：${esc((p.commonWeaknesses||[]).join("；"))} · 已核验练习 ${d.problems.filter(x=>x.pointIds.includes(p.id)).length} 道 · ${pointMasteryText(p.id)}</span><br><button class="btn secondary practiceBtn" data-point="${esc(p.id)}" type="button" style="margin-top:8px">学习并练习这个知识点</button>${POINT_LESSON[p.id]?` <button class="btn ghost lessonBtn" data-lesson="${esc(POINT_LESSON[p.id])}" type="button" style="margin-top:8px">去对应课堂</button>`:""}</div>`).join("")+"</div></details>";
     }).join("");
     bindPracticeButtons();
   }catch{box.innerHTML='<p class="small">知识库暂时加载失败（后端未连接），课堂和 AI 提问不受影响。</p>'}
@@ -626,6 +785,47 @@ $("nextP").onclick=()=>{pi=(pi+1)%lessons[current].problems.length;renderProblem
 $("askBtn").onclick=ask;
 $("askText").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!e.isComposing)ask()});
 $("onlyOpen").onchange=renderMistakes;$("resetProgress").onclick=resetProgress;
-migrateLegacyToLocal();renderLesson();updateProgress();renderChat();checkAI();
+
+/* ===== UI 升级增量：首页与章节卡片（真实本地数据，不改原业务逻辑） ===== */
+function renderHome(){
+  if(!$("homeCurrent"))return;
+  const s=lessonStat(current),st=derivedStats();
+  $("homeCurrent").textContent=current;
+  $("homeCurrentSub").textContent=lessons[current].sub;
+  $("homeCurrentBar").style.width=(s.m?100:s.c/s.t*100)+"%";
+  $("homeCurrentStat").textContent=s.m?"本课已掌握，可以挑战下一课或去知识库练习。":`本课练习 ${s.c}/${s.t}，继续完成它。`;
+  const today=new Date().toDateString();
+  const todayCount=(typeof localRecords!=="undefined"?localRecords:[]).filter(r=>r.at&&new Date(r.at).toDateString()===today).length;
+  $("homeToday").textContent=todayCount;
+  $("homeTodayBar").style.width=Math.min(100,todayCount/5*100)+"%";
+  $("homeTodayText").textContent=todayCount>=5?"今日目标已达成，做得很好。可以复习错题或预习下一节。":`还差 ${5-todayCount} 题达成今日目标，每天专注一个小知识点。`;
+  $("homeProgressBar").style.width=Math.min(100,state.mastered.length/names.length*100)+"%";
+  $("homeProgressText").textContent=`已完成 ${st.done} 次练习，答对 ${st.correct} 次，掌握 ${state.mastered.length}/${names.length} 个课堂知识点。`;
+  const open=state.mistakes.filter(m=>!m.resolved).length;
+  $("homeMistakeCount").textContent=open?`${open} 道待解决错题`:"暂无待解决错题";
+  const recs=(typeof localRecords!=="undefined"?localRecords:[]).slice(-4).reverse();
+  $("homeRecent").innerHTML=recs.length?recs.map(r=>{
+    const nm=(r.pointIds&&r.pointIds[0]&&(typeof POINT_NAMES!=="undefined"?POINT_NAMES[r.pointIds[0]]:""))||r.problemId||"练习";
+    const when=r.at?new Date(r.at).toLocaleDateString("zh-CN"):"";
+    return `<div class="recentitem"><span>${esc(nm)} <span class="small">${esc(when)}</span></span><span class="pill ${r.correct?"ok":"no"}">${r.correct?"答对":"待巩固"}</span></div>`;
+  }).join(""):'<p class="sub">还没有练习记录，从继续学习开始吧。</p>';
+}
+async function renderChapterCards(){
+  const box=$("chapterGrid");if(!box)return;
+  if(!kbData)await loadKnowledge();
+  if(!kbData){box.innerHTML='<p class="small">章节暂时加载失败（后端未连接），下方课堂课程不受影响。</p>';return}
+  box.innerHTML=kbData.chapters.map(ch=>{
+    const pts=kbData.points.filter(p=>p.chapterId===ch.id);
+    const practiced=pts.filter(p=>computeLocalMastery(localRecords)[p.id]).length;
+    return `<div class="coursebox chapterCard" data-chapter="${esc(ch.id)}" tabindex="0" role="button"><strong>${esc(ch.name)}</strong><span class="small">${esc((ch.textbooks||[]).join(" · "))}</span><div class="meter"><span style="width:${pts.length?practiced/pts.length*100:0}%"></span></div><span class="small">${pts.length} 个知识点 · 已练习 ${practiced} 个</span></div>`;
+  }).join("");
+  document.querySelectorAll(".chapterCard").forEach(c=>{
+    const go=()=>{showTab("knowledge");setTimeout(()=>{const d=document.querySelectorAll("details.chapter");const i=kbData.chapters.findIndex(x=>x.id===c.dataset.chapter);if(d[i]){d[i].open=true;if(d[i].scrollIntoView)d[i].scrollIntoView({behavior:"smooth",block:"start"})}},350)};
+    c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter")go()};
+  });
+}
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
+if($("homeContinue"))$("homeContinue").onclick=()=>showTab("class");
+migrateLegacyToLocal();renderLesson();updateProgress();renderChat();checkAI();renderHome();
 </script>
 </body></html>

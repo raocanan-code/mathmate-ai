@@ -126,3 +126,9 @@ records 与导出 JSON 结构可直接作导入格式；`store.js` 保留 PgStor
 （原 80 + 新增 16：伪造 tries:99、正常 3 次流程、题目/会话隔离、答对清计数、
 非法 sessionId、前端传 sessionId 不传 tries、导入无效 pointIds/mastered/solved 拒绝、
 白名单与 knowledge.json 一致），合计 128 项全过。
+
+## UI/UX 视觉升级（本地，未部署）
+- 只改 mathmate_ai_v0_4.html 样式与布局，增量 JS 仅 renderHome/renderChapterCards；业务逻辑、接口、localStorage 键、38 知识点入口、推荐/记录/导出导入/拍照全部保留，视觉模型未启用。
+- 浅色背景、蓝紫强调、卡片布局；新增首页（继续学习/今日目标/进度/最近学习/快捷入口，真实本地数据）；课程中心 13 章卡片；知识库章节折叠+掌握状态；AI 粘性输入栏；手机底部导航；按钮 ≥44px。
+- 新增 test_ui.js 40 项，npm test 三套合计 168 项。
+- 截图：本机无可用无头浏览器（系统 Chrome 被 WebGL 策略拦截启动），未生成，需有浏览器环境补截。

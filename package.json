@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test_mathmate.js && node test_knowledge.js"
+    "test": "node test_mathmate.js && node test_knowledge.js && node test_ui.js"
   },
   "version": "0.5.0"
 }
