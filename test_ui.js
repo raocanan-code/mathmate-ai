@@ -35,4 +35,17 @@ ok(html.includes("进入学习 →")&&html.includes("chapintro")&&html.includes(
 ok(!/linear-gradient/.test(html),"无廉价渐变");
 ok((html.match(/<section id="\w+View"/g)||[]).length===7,"7 个独立视图 section");
 ok(html.includes('try{window.scrollTo(0,0)}catch{}'),"视图切换回顶部不纵向堆叠寻找");
+
+/* 第三轮 UI：设计规范色板 + 深浅色 + 教学排版 */
+["#F7F8FC","#FFFFFF","#F1F2F7","#20212B","#747887","#A0A4B1","#E9EAF0","#111218","#191B24","#222530","#F2F3F8","#A4A8B7"].forEach(c=>ok(html.includes(c),"规范色板含 "+c));
+ok(html.includes('html[data-theme="dark"]')&&html.includes("mathmate_theme")&&html.includes("data-theme-toggle"),"深浅色分别设计+手动切换");
+ok(html.includes("prefers-color-scheme: dark"),"跟随系统深色");
+ok(html.includes('class="focus-card"')&&html.includes('id="homeFocusName"'),"首页今日专注卡");
+ok(html.includes('class="steps"')&&html.includes("理解概念")&&html.includes("复盘错因"),"教学过程四步");
+ok(html.includes("data-prompt")&&html.includes("只给第一步提示"),"AI 快捷提问");
+ok(/\.msg\.a\{[^}]*background:transparent/.test(html)&&/\.msg\.u\{[^}]*border-radius:16px 16px 6px 16px/.test(html),"AI自然排版无大卡片/学生气泡不过度圆润");
+ok(html.includes('id="accuracyNum"')&&html.includes('id="accuracyBar"'),"档案正确率可视化");
+ok(/\.bottomnav\{left:12px;right:12px;bottom:calc\(10px \+ env\(safe-area-inset-bottom\)\)/.test(html),"手机浮动底部导航安全区");
+ok((html.match(/<svg viewBox=/g)||[]).length>=12,"导航 SVG 图标");
+ok(html.includes('class="practice-card"')&&html.includes('class="ghostnum"'),"练习卡+章节大数字");
 console.log(`\n通过 ${pass}，失败 ${fail}`);process.exit(fail?1:0);
