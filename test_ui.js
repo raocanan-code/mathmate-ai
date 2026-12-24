@@ -45,7 +45,7 @@ ok(html.includes('class="steps"')&&html.includes("理解概念")&&html.includes(
 ok(html.includes("data-prompt")&&html.includes("只给第一步提示"),"AI 快捷提问");
 ok(/\.msg\.a\{[^}]*background:transparent/.test(html)&&/\.msg\.u\{[^}]*border-radius:16px 16px 6px 16px/.test(html),"AI自然排版无大卡片/学生气泡不过度圆润");
 ok(html.includes('id="accuracyNum"')&&html.includes('id="accuracyBar"'),"档案正确率可视化");
-ok(/\.bottomnav\{left:12px;right:12px;bottom:calc\(10px \+ env\(safe-area-inset-bottom\)\)/.test(html),"手机浮动底部导航安全区");
+ok(/\.bottomnav\{left:12px;right:12px;bottom:calc\(28px \+ env\(safe-area-inset-bottom\)\)/.test(html),"手机浮动底部导航安全区");
 ok((html.match(/<svg viewBox=/g)||[]).length>=12,"导航 SVG 图标");
 ok(html.includes('class="practice-card"')&&html.includes('class="ghostnum"'),"练习卡+章节大数字");
 console.log(`\n通过 ${pass}，失败 ${fail}`);process.exit(fail?1:0);
